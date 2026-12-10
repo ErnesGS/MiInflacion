@@ -10,7 +10,7 @@ permissions:
 jobs:
   pytest:
     name: Pytest
-    runs-on: ubuntu-24.04
+    runs-on: windows-2025
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -27,9 +27,10 @@ jobs:
 
       - name: Generar el CSV Silver desde el INE
         working-directory: notebooks
+        shell: pwsh
         timeout-minutes: 4
         run: |
-          python - <<'PY'
+          @'
           from pathlib import Path
 
           import nbformat
@@ -71,7 +72,7 @@ jobs:
           NotebookClient(cuaderno, kernel_name="python3", timeout=90).execute()
           if not any(ruta.is_file() for ruta in directorio_silver.glob(patron_silver)):
               raise SystemExit("El flujo del INE no generó el CSV Silver.")
-          PY
+          '@ | python -
 
       - name: Ejecutar pytest
         run: python -m pytest -q tests
