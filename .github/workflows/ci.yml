@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: Pytest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14.5"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt nbclient==0.11.0
+
+      - name: Generar el CSV Silver desde el INE
+        working-directory: notebooks
+        timeout-minutes: 4
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          import nbformat
+          from nbclient import NotebookClient
+
+          cuaderno = nbformat.read("01_eda_ipc.ipynb", as_version=4)
+
+          # Preparación, descarga del INE y filtro de períodos.
+          celdas_ine = (
+              "11ccc671", "aaf9dd01", "413fc619", "84d10951", "723bd18e", "56260dca",
+          )
+          # Transformación y escritura del CSV Silver.
+          celdas_silver = ("63527f12", "6c8b4152", "a3a62113", "bc138bbb")
+          celdas_por_id = {
+              celda.id: celda
+              for celda in cuaderno.cells
+              if celda.cell_type == "code"
+          }
+          ids = celdas_ine + celdas_silver
+          faltantes = [identificador for identificador in ids if identificador not in celdas_por_id]
+          if faltantes:
+              raise SystemExit(f"Faltan celdas del flujo Silver {', '.join(faltantes)}.")
+
+          cuaderno.cells = [celdas_por_id[identificador] for identificador in ids]
+          # La CI usa el INE y guarda Silver, según la configuración de esta ejecución.
+          cuaderno.cells.insert(
+              1,
+              nbformat.v4.new_code_cell('ORIGEN_DATOS = "INE"\nGUARDAR_DATOS_SILVER = True'),
+          )
+
+          directorio_silver = Path("../data/silver")
+          directorio_silver.mkdir(parents=True, exist_ok=True)
+          patron_silver = "ipc_nacional_grupos_????-??-??.csv"
+          # Retira las copias fechadas del checkout temporal de la CI.
+          for csv_previo in directorio_silver.glob(patron_silver):
+              if csv_previo.is_file():
+                  csv_previo.unlink()
+
+          NotebookClient(cuaderno, kernel_name="python3", timeout=90).execute()
+          if not any(ruta.is_file() for ruta in directorio_silver.glob(patron_silver)):
+              raise SystemExit("El flujo del INE no generó el CSV Silver.")
+          PY
+
+      - name: Ejecutar pytest
+        run: python -m pytest -q tests
+
+  ruff:
+    name: Ruff
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14.5"
+
+      - name: Instalar Ruff
+        run: python -m pip install ruff==0.17.6
+
+      - name: Comprobar el código de las pruebas
+        run: python -m ruff check --output-format=github tests
