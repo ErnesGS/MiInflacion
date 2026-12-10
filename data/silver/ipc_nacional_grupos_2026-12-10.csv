@@ -1,0 +1,529 @@
+codigo,categoria,medida,mes,valor,ambito,base_ipc
+01,Alimentos y bebidas no alcohólicas,Índice,2026-10,103.154,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-09,101.934,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-08,101.71,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-07,101.843,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-06,102.527,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-05,102.441,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-04,102.408,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-03,102.155,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-02,102.38,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2026-01,101.797,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-12,101.232,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-11,101.035,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-10,100.709,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-09,99.293,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-08,99.436,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-07,100.205,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-06,100.596,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-05,100.246,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-04,99.78,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-03,99.453,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-02,99.17,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Índice,2025-01,98.847,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-10,1.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-09,0.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-08,-0.1,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-07,-0.7,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-06,0.1,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-05,0.0,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-04,0.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-03,-0.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-02,0.6,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2026-01,0.6,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-12,0.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-11,0.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-10,1.4,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-09,-0.1,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-08,-0.8,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-07,-0.4,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-06,0.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-05,0.5,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-04,0.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-03,0.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-02,0.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación mensual,2025-01,0.6,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-10,2.4,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-09,2.7,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-08,2.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-07,1.6,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-06,1.9,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-05,2.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-04,2.6,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-03,2.7,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-02,3.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2026-01,3.0,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-12,3.0,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-11,2.8,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-10,2.4,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-09,2.4,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-08,2.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-07,2.7,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-06,2.8,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-05,2.5,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-04,2.0,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-03,2.4,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-02,2.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación anual,2025-01,1.8,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-10,1.9,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-09,0.7,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-08,0.5,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-07,0.6,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-06,1.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-05,1.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-04,1.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-03,0.9,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-02,1.1,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2026-01,0.6,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-12,3.0,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-11,2.8,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-10,2.5,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-09,1.0,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-08,1.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-07,1.9,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-06,2.3,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-05,2.0,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-04,1.5,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-03,1.2,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-02,0.9,Nacional,2025
+01,Alimentos y bebidas no alcohólicas,Variación en lo que va de año,2025-01,0.6,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-10,103.401,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-09,103.289,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-08,103.106,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-07,103.166,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-06,103.399,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-05,103.489,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-04,103.51,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-03,103.685,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-02,103.667,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2026-01,103.245,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-12,101.425,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-11,100.731,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-10,100.54,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-09,100.446,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-08,100.27,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-07,100.293,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-06,100.392,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-05,99.95,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-04,98.976,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-03,99.202,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-02,98.997,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Índice,2025-01,98.78,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-10,0.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-09,0.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-08,-0.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-07,-0.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-06,-0.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-05,0.0,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-04,-0.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-03,0.0,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-02,0.4,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2026-01,1.8,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-12,0.7,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-11,0.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-10,0.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-09,0.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-08,0.0,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-07,-0.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-06,0.4,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-05,1.0,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-04,-0.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-03,0.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-02,0.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación mensual,2025-01,1.6,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-10,2.8,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-09,2.8,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-08,2.8,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-07,2.9,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-06,3.0,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-05,3.5,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-04,4.6,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-03,4.5,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-02,4.7,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2026-01,4.5,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-12,4.4,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-11,4.3,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-10,4.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-09,4.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-08,4.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-07,4.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-06,4.3,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-05,3.6,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-04,2.6,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-03,3.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-02,3.0,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación anual,2025-01,4.3,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-10,1.9,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-09,1.8,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-08,1.7,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-07,1.7,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-06,1.9,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-05,2.0,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-04,2.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-03,2.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-02,2.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2026-01,1.8,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-12,4.4,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-11,3.6,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-10,3.4,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-09,3.4,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-08,3.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-07,3.2,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-06,3.3,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-05,2.8,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-04,1.8,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-03,2.1,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-02,1.9,Nacional,2025
+02,Bebidas alcohólicas y tabaco,Variación en lo que va de año,2025-01,1.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-10,109.037,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-09,107.637,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-08,106.491,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-07,105.803,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-06,104.168,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-05,99.695,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-04,99.793,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-03,102.507,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-02,102.371,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2026-01,102.71,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-12,101.777,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-11,101.198,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-10,101.38,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-09,100.43,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-08,100.04,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-07,100.064,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-06,99.525,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-05,98.344,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-04,97.964,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-03,98.865,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-02,100.448,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Índice,2025-01,99.964,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-10,1.3,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-09,1.1,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-08,0.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-07,1.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-06,4.5,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-05,-0.1,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-04,-2.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-03,0.1,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-02,-0.3,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2026-01,0.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-12,0.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-11,-0.2,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-10,0.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-09,0.4,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-08,0.0,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-07,0.5,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-06,1.2,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-05,0.4,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-04,-0.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-03,-1.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-02,0.5,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación mensual,2025-01,3.8,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-10,7.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-09,7.2,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-08,6.4,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-07,5.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-06,4.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-05,1.4,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-04,1.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-03,3.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-02,1.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2026-01,2.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-12,5.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-11,5.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-10,7.5,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-09,7.1,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-08,6.0,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-07,6.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-06,4.2,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-05,3.8,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-04,4.2,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-03,5.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-02,9.8,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación anual,2025-01,7.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-10,7.1,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-09,5.8,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-08,4.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-07,4.0,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-06,2.3,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-05,-2.0,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-04,-1.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-03,0.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-02,0.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2026-01,0.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-12,5.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-11,5.1,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-10,5.3,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-09,4.3,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-08,3.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-07,3.9,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-06,3.3,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-05,2.1,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-04,1.7,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-03,2.6,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-02,4.3,Nacional,2025
+04,"Vivienda, agua, electricidad, gas y otros combustibles",Variación en lo que va de año,2025-01,3.8,Nacional,2025
+07,Transporte,Índice,2026-10,110.635,Nacional,2025
+07,Transporte,Índice,2026-09,110.574,Nacional,2025
+07,Transporte,Índice,2026-08,110.33,Nacional,2025
+07,Transporte,Índice,2026-07,106.766,Nacional,2025
+07,Transporte,Índice,2026-06,104.338,Nacional,2025
+07,Transporte,Índice,2026-05,105.723,Nacional,2025
+07,Transporte,Índice,2026-04,105.894,Nacional,2025
+07,Transporte,Índice,2026-03,104.922,Nacional,2025
+07,Transporte,Índice,2026-02,100.423,Nacional,2025
+07,Transporte,Índice,2026-01,99.632,Nacional,2025
+07,Transporte,Índice,2025-12,100.707,Nacional,2025
+07,Transporte,Índice,2025-11,100.825,Nacional,2025
+07,Transporte,Índice,2025-10,100.327,Nacional,2025
+07,Transporte,Índice,2025-09,100.024,Nacional,2025
+07,Transporte,Índice,2025-08,100.761,Nacional,2025
+07,Transporte,Índice,2025-07,100.564,Nacional,2025
+07,Transporte,Índice,2025-06,99.309,Nacional,2025
+07,Transporte,Índice,2025-05,98.445,Nacional,2025
+07,Transporte,Índice,2025-04,99.463,Nacional,2025
+07,Transporte,Índice,2025-03,99.617,Nacional,2025
+07,Transporte,Índice,2025-02,100.275,Nacional,2025
+07,Transporte,Índice,2025-01,99.685,Nacional,2025
+07,Transporte,Variación mensual,2026-10,0.1,Nacional,2025
+07,Transporte,Variación mensual,2026-09,0.2,Nacional,2025
+07,Transporte,Variación mensual,2026-08,3.3,Nacional,2025
+07,Transporte,Variación mensual,2026-07,2.3,Nacional,2025
+07,Transporte,Variación mensual,2026-06,-1.3,Nacional,2025
+07,Transporte,Variación mensual,2026-05,-0.2,Nacional,2025
+07,Transporte,Variación mensual,2026-04,0.9,Nacional,2025
+07,Transporte,Variación mensual,2026-03,4.5,Nacional,2025
+07,Transporte,Variación mensual,2026-02,0.8,Nacional,2025
+07,Transporte,Variación mensual,2026-01,-1.1,Nacional,2025
+07,Transporte,Variación mensual,2025-12,-0.1,Nacional,2025
+07,Transporte,Variación mensual,2025-11,0.5,Nacional,2025
+07,Transporte,Variación mensual,2025-10,0.3,Nacional,2025
+07,Transporte,Variación mensual,2025-09,-0.7,Nacional,2025
+07,Transporte,Variación mensual,2025-08,0.2,Nacional,2025
+07,Transporte,Variación mensual,2025-07,1.3,Nacional,2025
+07,Transporte,Variación mensual,2025-06,0.9,Nacional,2025
+07,Transporte,Variación mensual,2025-05,-1.0,Nacional,2025
+07,Transporte,Variación mensual,2025-04,-0.2,Nacional,2025
+07,Transporte,Variación mensual,2025-03,-0.7,Nacional,2025
+07,Transporte,Variación mensual,2025-02,0.6,Nacional,2025
+07,Transporte,Variación mensual,2025-01,0.8,Nacional,2025
+07,Transporte,Variación anual,2026-10,10.3,Nacional,2025
+07,Transporte,Variación anual,2026-09,10.5,Nacional,2025
+07,Transporte,Variación anual,2026-08,9.5,Nacional,2025
+07,Transporte,Variación anual,2026-07,6.2,Nacional,2025
+07,Transporte,Variación anual,2026-06,5.1,Nacional,2025
+07,Transporte,Variación anual,2026-05,7.4,Nacional,2025
+07,Transporte,Variación anual,2026-04,6.5,Nacional,2025
+07,Transporte,Variación anual,2026-03,5.3,Nacional,2025
+07,Transporte,Variación anual,2026-02,0.1,Nacional,2025
+07,Transporte,Variación anual,2026-01,-0.1,Nacional,2025
+07,Transporte,Variación anual,2025-12,1.8,Nacional,2025
+07,Transporte,Variación anual,2025-11,2.3,Nacional,2025
+07,Transporte,Variación anual,2025-10,2.4,Nacional,2025
+07,Transporte,Variación anual,2025-09,2.2,Nacional,2025
+07,Transporte,Variación anual,2025-08,1.2,Nacional,2025
+07,Transporte,Variación anual,2025-07,0.2,Nacional,2025
+07,Transporte,Variación anual,2025-06,-0.8,Nacional,2025
+07,Transporte,Variación anual,2025-05,-2.0,Nacional,2025
+07,Transporte,Variación anual,2025-04,-1.6,Nacional,2025
+07,Transporte,Variación anual,2025-03,-0.9,Nacional,2025
+07,Transporte,Variación anual,2025-02,0.3,Nacional,2025
+07,Transporte,Variación anual,2025-01,1.3,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-10,9.9,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-09,9.8,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-08,9.6,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-07,6.0,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-06,3.6,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-05,5.0,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-04,5.2,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-03,4.2,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-02,-0.3,Nacional,2025
+07,Transporte,Variación en lo que va de año,2026-01,-1.1,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-12,1.8,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-11,1.9,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-10,1.4,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-09,1.1,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-08,1.9,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-07,1.7,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-06,0.4,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-05,-0.5,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-04,0.6,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-03,0.7,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-02,1.4,Nacional,2025
+07,Transporte,Variación en lo que va de año,2025-01,0.8,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-10,103.003,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-09,103.541,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-08,106.198,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-07,105.432,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-06,103.102,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-05,101.166,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-04,101.489,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-03,100.115,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-02,98.875,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2026-01,98.792,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-12,101.647,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-11,98.543,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-10,98.913,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-09,99.938,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-08,104.939,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-07,103.217,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-06,101.116,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-05,98.648,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-04,100.778,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-03,97.773,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-02,97.559,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Índice,2025-01,96.927,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-10,-0.5,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-09,-2.5,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-08,0.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-07,2.3,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-06,1.9,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-05,-0.3,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-04,1.4,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-03,1.3,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-02,0.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2026-01,-2.8,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-12,3.2,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-11,-0.4,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-10,-1.0,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-09,-4.8,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-08,1.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-07,2.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-06,2.5,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-05,-2.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-04,3.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-03,0.2,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-02,0.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación mensual,2025-01,-3.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-10,4.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-09,3.6,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-08,1.2,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-07,2.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-06,2.0,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-05,2.6,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-04,0.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-03,2.4,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-02,1.3,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2026-01,1.9,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-12,1.0,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-11,1.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-10,0.5,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-09,1.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-08,1.2,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-07,1.2,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-06,1.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-05,1.3,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-04,3.8,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-03,0.2,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-02,2.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación anual,2025-01,2.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-10,1.3,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-09,1.9,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-08,4.5,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-07,3.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-06,1.4,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-05,-0.5,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-04,-0.2,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-03,-1.5,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-02,-2.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2026-01,-2.8,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-12,1.0,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-11,-2.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-10,-1.8,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-09,-0.7,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-08,4.2,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-07,2.5,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-06,0.4,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-05,-2.0,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-04,0.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-03,-2.9,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-02,-3.1,Nacional,2025
+09,"Actividades recreativas, deporte y cultura",Variación en lo que va de año,2025-01,-3.7,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-10,106.26,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-09,106.55,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-08,106.132,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-07,105.909,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-06,105.616,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-05,104.837,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-04,104.199,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-03,102.936,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-02,102.074,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2026-01,101.115,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-12,101.073,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-11,100.918,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-10,101.434,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-09,101.557,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-08,101.304,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-07,100.993,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-06,100.603,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-05,100.074,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-04,99.553,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-03,98.34,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-02,97.428,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Índice,2025-01,96.723,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-10,-0.3,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-09,0.4,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-08,0.2,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-07,0.3,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-06,0.7,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-05,0.6,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-04,1.2,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-03,0.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-02,0.9,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2026-01,0.0,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-12,0.2,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-11,-0.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-10,-0.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-09,0.2,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-08,0.3,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-07,0.4,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-06,0.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-05,0.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-04,1.2,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-03,0.9,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-02,0.7,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación mensual,2025-01,0.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-10,4.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-09,4.9,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-08,4.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-07,4.9,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-06,5.0,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-05,4.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-04,4.7,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-03,4.7,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-02,4.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2026-01,4.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-12,4.6,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-11,4.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-10,4.4,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-09,4.3,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-08,4.3,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-07,4.2,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-06,4.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-05,4.3,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-04,4.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-03,4.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-02,4.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación anual,2025-01,4.3,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-10,5.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-09,5.4,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-08,5.0,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-07,4.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-06,4.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-05,3.7,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-04,3.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-03,1.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-02,1.0,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2026-01,0.0,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-12,4.6,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-11,4.4,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-10,4.9,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-09,5.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-08,4.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-07,4.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-06,4.1,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-05,3.5,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-04,3.0,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-03,1.7,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-02,0.8,Nacional,2025
+11,Restaurantes y servicios de alojamiento,Variación en lo que va de año,2025-01,0.1,Nacional,2025
