@@ -1,73 +1,43 @@
 # Datos de MiInflación
 
-Este directorio contiene la muestra real del IPC nacional por grupos de consumo que usa el producto, separada en dos capas:
+La fuente vigente es la tabla 76125 del INE, «Índices nacionales: general y de grupos ECOICOP ver.2», de periodicidad mensual y base 2025. El cuaderno descarga el CSV oficial por HTTPS. La copia local sirve de respaldo si el INE no está disponible. [Tabla del INE](https://www.ine.es/jaxiT3/Tabla.htm?t=76125) · [CSV oficial](https://www.ine.es/jaxiT3/files/t/csv_bdsc/76125.csv)
 
-- `data/raw/`: copia original del INE, sin modificar.
-- `data/silver/`: salida limpia y tipada, generada a partir del original.
+Elaboración propia con datos extraídos del sitio web del INE. La licencia general de la información estadística del INE es CC BY 4.0, salvo indicación específica. [Aviso legal del INE](https://www.ine.es/aviso_legal/)
 
-El pipeline y el EDA están en [notebooks/01_eda_ipc.ipynb](../notebooks/01_eda_ipc.ipynb). La ficha de la fuente, el diagnóstico, las decisiones de limpieza y las conclusiones están en [docs/entregas/01_python.md](../docs/entregas/01_python.md).
+## Archivos de datos
 
-Elaboración propia con datos extraídos del sitio web del INE: [www.ine.es](https://www.ine.es/). Licencia general de la información estadística del INE: CC BY 4.0, salvo indicación específica. Evidencia: [aviso legal](https://www.ine.es/aviso_legal/).
-
-## Estructura del directorio
-
-| Capa | Ruta | Contenido |
+| Capa | Patrón | Copia de ejemplo |
 | --- | --- | --- |
-| Bronze | [raw/ipc_nacional_2026-11-22.csv](raw/ipc_nacional_2026-11-22.csv) | Exportación del INE, sin modificar. 132 filas y 4 columnas, todo texto |
-| Silver | [silver/ipc_nacional_grupos.csv](silver/ipc_nacional_grupos.csv) | Tabla tipada y ordenada. 132 filas y 7 columnas |
-| Documentación | [README.md](README.md) | Este documento |
+| Bronze | `data/raw/ipc_nacional_AAAA-MM-DD.csv` | [Extracción del 10 de diciembre de 2026](raw/ipc_nacional_2026-12-10.csv) |
+| Silver | `data/silver/ipc_nacional_grupos_AAAA-MM-DD.csv` | [Salida del 10 de diciembre de 2026](silver/ipc_nacional_grupos_2026-12-10.csv) |
 
-El original no se sobrescribe en ningún paso. La salida silver se puede regenerar con el cuaderno.
+El CSV que sirve el INE usa punto y coma como separador de campos y coma decimal. La copia Bronze versionada se exporta como CSV separado por comas y conserva los encabezados de origen. Tiene cuatro columnas: `Grupos ECOICOP ver.2`, `Tipo de dato`, `Periodo` y `Total`. El período de origen se expresa como `AAAAMmm`.
 
-## Cómo obtener la muestra
+La fecha de los nombres Bronze y Silver corresponde al día de generación, no al período estadístico que cubren. Por ejemplo, la Silver de ejemplo se generó el 10 de diciembre de 2026 y contiene meses de enero de 2025 a octubre de 2026.
 
-La copia del repositorio ya incluye la extracción consultada el 22/11/2026. La tabla de origen es la [76125, «Índices nacionales: general y de grupos ECOICOP ver.2»](https://www.ine.es/jaxiT3/Tabla.htm?t=76125), IPC base 2025. La página consultada indicaba como última actualización el 13/11/2026.
+La [ficha de la actividad 1](../docs/entregas/01_python.md) conserva el EDA, la muestra de referencia y los resultados de la entrega académica.
 
-Para reconstruir esa selección:
+## Qué contiene Silver
 
-1. Abrir la [tabla 76125](https://www.ine.es/jaxiT3/Tabla.htm?t=76125).
-2. Seleccionar los grupos 01, 02, 04, 07, 09 y 11.
-3. Seleccionar el tipo de dato `Índice` y los meses `2025M01` a `2026M10`, ambos incluidos.
-4. Descargar el CSV con separador punto y coma.
-5. Guardarlo como `data/raw/ipc_nacional_2026-11-22.csv` sin editar sus celdas a mano.
+El cuaderno selecciona los grupos `01`, `02`, `04`, `07`, `09` y `11`, aplica la ventana configurada de meses, elimina las filas cuyo total está vacío y normaliza los códigos, los meses y los valores numéricos. Las cuatro medidas que conserva para esos grupos son `Índice`, `Variación mensual`, `Variación anual` y `Variación en lo que va de año`.
 
-El CSV completo de la tabla está en [https://www.ine.es/jaxiT3/files/t/csv_bdsc/76125.csv](https://www.ine.es/jaxiT3/files/t/csv_bdsc/76125.csv). El cuaderno puede leerlo desde la web y filtrarlo en memoria a los mismos grupos, la misma medida y los mismos meses.
+El CSV Silver tiene siete columnas:
 
-Formato del original:
+| Columna | Tipo y significado |
+| --- | --- |
+| `codigo` | Texto. Código del grupo ECOICOP, con su cero inicial cuando corresponda. |
+| `categoria` | Texto. Nombre del grupo de consumo. |
+| `medida` | Texto. Índice o tasa de variación publicada por el INE. |
+| `mes` | Texto con formato `AAAA-MM`. |
+| `valor` | Decimal. Puntos de índice o porcentaje, según la medida. |
+| `ambito` | Texto. Ámbito geográfico de la serie. |
+| `base_ipc` | Entero. Base del IPC registrada para la extracción. |
 
-- Separador de campos: `;`
-- Separador decimal: `,`
-- Codificación leída en esta copia: cp1252
-- Cabecera: `Grupos ECOICOP ver.2;Tipo de dato;Periodo;Total`
+La clave de Silver es (`ambito`, `codigo`, `mes`, `base_ipc`, `medida`). En la muestra versionada, `ambito` es `Nacional` y `base_ipc` es `2025`. Si se abre el CSV en una hoja de cálculo, importar `codigo` como texto para conservar el cero inicial.
 
-## Variables principales
+La muestra tiene 528 registros: 6 grupos × 22 meses × 4 medidas, de enero de 2025 a octubre de 2026. En esa copia se comprobó que no hay valores vacíos en `valor` ni claves repetidas.
 
-Columnas del CSV original:
-
-| Columna | Significado | Ejemplo |
-| --- | --- | --- |
-| `Grupos ECOICOP ver.2` | Código y nombre del grupo | `01 Alimentos y bebidas no alcohólicas` |
-| `Tipo de dato` | Medida publicada. En esta copia, siempre el nivel del índice | `Índice` |
-| `Periodo` | Mes en formato `AAAAMmm` | `2026M10` |
-| `Total` | Nivel del IPC base 2025, con tres decimales y coma | `103,154` |
-
-Columnas de la salida silver:
-
-| Columna | Tipo | Significado | Ejemplo |
-| --- | --- | --- | --- |
-| `codigo` | Texto | Código ECOICOP de dos dígitos | `01` |
-| `categoria` | Texto | Nombre del grupo | `Alimentos y bebidas no alcohólicas` |
-| `medida` | Texto | Tipo de dato. En esta muestra, siempre `Índice` | `Índice` |
-| `mes` | Texto | Mes normalizado como `AAAA-MM` | `2026-10` |
-| `valor` | Decimal | Nivel del índice, con punto decimal | `103.154` |
-| `ambito` | Texto | Ámbito geográfico de la serie | `Nacional` |
-| `base_ipc` | Entero | Base del índice | `2025` |
-
-`valor` está en puntos de índice. No está en euros. El gasto del hogar no está en este directorio: en el producto lo introduce el usuario y se combina con el índice mediante `gasto * índice_final / índice_inicial`.
-
-Grupos y cobertura de la copia versionada:
-
-| Código | Grupo | Meses |
+| Código | Grupo | Meses en la copia |
 | --- | --- | --- |
 | 01 | Alimentos y bebidas no alcohólicas | 22 |
 | 02 | Bebidas alcohólicas y tabaco | 22 |
@@ -76,36 +46,31 @@ Grupos y cobertura de la copia versionada:
 | 09 | Actividades recreativas, deporte y cultura | 22 |
 | 11 | Restaurantes y servicios de alojamiento | 22 |
 
-El IPC nacional tiene más grupos (03, 05, 06, 08, 10, 12 y 13). No están en la selección actual y quedan fuera del alcance de esta entrega.
+## Cómo generar y verificar Silver
 
-## Comprobaciones de la copia actual:
+1. Desde la raíz del repositorio, instala las dependencias con `python -m pip install -r requirements.txt`. Selecciona ese entorno como kernel de [`notebooks/01_eda_ipc.ipynb`](../notebooks/01_eda_ipc.ipynb) e inicia el kernel con `notebooks/` como directorio de trabajo, para que las rutas de salida apunten a `data/`. La descarga usa `curl` sobre HTTPS.
+2. En una sesión nueva, en la primera celda de código usa `ORIGEN_DATOS = "INE"` y `GUARDAR_DATOS_SILVER = True`. Si solo quieres regenerar Silver, mantén `GUARDAR_DATOS_RAW = False` y omite la celda de exportación Bronze (`92cee8ef`). Esa celda no forma parte de la secuencia de CI; si la ejecutas, escribe `data/raw/ipc_nacional_AAAA-MM-DD.csv` con la fecha de generación y puede sobrescribir un archivo de esa misma fecha.
+3. Trabaja en una copia de prueba del repositorio. Antes de generar Silver, aparta a una carpeta fuera de `data/silver` los CSV `data/silver/ipc_nacional_grupos_????-??-??.csv` anteriores. Comprueba que no queda ninguna salida fechada previa:
 
-- 132 filas = 6 grupos × 22 meses.
-- 0 valores ausentes.
-- 0 duplicados por `ambito + codigo + mes + base_ipc`.
-- 6 códigos con 22 meses cada uno.
-- `medida` siempre vale `Índice`; `ambito` siempre vale `Nacional`; `base_ipc` siempre vale `2025`.
+   ```powershell
+   (Get-ChildItem data/silver/ipc_nacional_grupos_????-??-??.csv).Count  # debe ser 0
+   ```
 
-Al abrir el CSV con una hoja de cálculo, importa `codigo` como texto para no perder el cero inicial (`01`). El resto de columnas se puede importar con sus tipos.
+   La CI hace lo mismo en su checkout y retira las copias fechadas antes de ejecutar el cuaderno.
+4. Ejecuta las celdas que usa la CI, en orden. Preparación, descarga y filtros: `11ccc671`, `aaf9dd01`, `413fc619`, `84d10951`, `723bd18e` y `56260dca`. La descarga trae la tabla completa y `723bd18e` se queda con los seis grupos. Después, transformación y exportación: `63527f12`, `6c8b4152`, `a3a62113` y `bc138bbb`. [Workflow de referencia](https://github.com/ErnesGS/MiInflacion/blob/d1e9c84855c4fd203d529533e72a399cafe1040d/.github/workflows/ci.yml)
+5. Comprueba que solo queda un candidato y ejecuta Pytest desde la raíz:
 
-## Cómo generar la salida limpia
+   ```powershell
+   (Get-ChildItem data/silver/ipc_nacional_grupos_????-??-??.csv).Count  # debe ser 1
+   python -m pytest -q tests/test_ipc_silver.py
+   ```
 
-Desde la raíz del repositorio, con el entorno ya creado:
+   Pytest selecciona el CSV por el nombre del archivo, no por su fecha de modificación: si hay varias salidas, puede validar una distinta de la recién generada. La prueba comprueba el esquema, la presencia de registros, que estén presentes las cuatro medidas y la unicidad de la clave. En la evidencia, registra la ruta del CSV, su origen (`INE` o `MANUAL` y archivo de respaldo) y el resultado de Pytest. [Prueba del Silver](../tests/test_ipc_silver.py)
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+La celda de lectura manual (`ipc-02`) vuelve a cargar `bronze` y sustituye en memoria los datos descargados si se intercala en la secuencia de la vía INE. No la ejecutes en esa vía.
 
-Después, abrir [notebooks/01_eda_ipc.ipynb](../notebooks/01_eda_ipc.ipynb) con el kernel del entorno y ejecutar todas las celdas en orden.
+### Respaldo manual
 
-El cuaderno localiza `data/raw/ipc_nacional_2026-11-22.csv` subiendo desde el directorio de trabajo, así que funciona desde la raíz y desde `notebooks/`. Fuera del proyecto hay que asignar la ruta absoluta en `RUTA_CSV_MANUAL` antes de la celda de lectura del fichero.
+Si falla la descarga del INE, usa la copia de `data/raw/`. En una sesión nueva, configura `ORIGEN_DATOS = "MANUAL"`, mantén `GUARDAR_DATOS_SILVER = True`, comprueba que `RUTA_RELATIVA`, en la celda `11ccc671`, apunta al Bronze de respaldo (`data/raw/ipc_nacional_2026-12-10.csv` en esta copia) y ejecuta primero las celdas de configuración e importación: `11ccc671`, `aaf9dd01` y `413fc619`. Después ejecuta la celda de lectura manual `ipc-02` en lugar de la descarga `84d10951`. Continúa con los filtros (`723bd18e` y `56260dca`) y con la transformación y exportación (`63527f12`, `6c8b4152`, `a3a62113` y `bc138bbb`). Registra el nombre del archivo de respaldo como origen del resultado.
 
-Orden relevante de las celdas:
-
-1. La celda de descarga web lee la tabla completa desde el INE y se queda con los seis grupos. Es opcional para el resultado final, porque la celda siguiente vuelve a cargar el CSV local.
-2. La celda del CSV local es la que alimenta el diagnóstico y comprueba la cabecera, la codificación y el SHA-256. El original del repositorio no se sobrescribe.
-3. Las celdas de tipos, nulos, duplicados y cobertura construyen `muestra`.
-4. Las celdas de resumen calculan estadísticos, cambios y tasas mensuales.
-5. La última celda escribe `data/silver/ipc_nacional_grupos.csv` con las columnas `codigo`, `categoria`, `medida`, `mes`, `valor`, `ambito` y `base_ipc`.
-
-Si se sustituye el original por una extracción nueva, hay que actualizar la huella `HUELLA_REFERENCIA` del cuaderno para que el control de integridad siga siendo informativo. La estructura y los filtros no cambian.
+La celda manual espera el Bronze separado por comas; no apuntes `RUTA_RELATIVA` al CSV oficial del INE con punto y coma.
