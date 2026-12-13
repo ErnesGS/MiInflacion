@@ -15,3 +15,6 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Materiales académicos de consulta local
+/docs/references/academic/
