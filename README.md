@@ -25,7 +25,7 @@
 ### Datos
 
 - **Necesarios:** Series históricas mensuales del IPC por grupos de consumo, índices de precios, variaciones temporales, fechas y cantidades presupuestadas por el usuario.
-- **Fuentes candidatas:** [INE - Índice de Precios de Consumo](https://www.ine.es/), [API JSON del INE](https://www.ine.es/dyngs/DAB/index.htm?cid=1099). *(Acceso público y API documentados; selección y descarga de las series concretas pendientes de comprobar.)*
+- **Fuente en uso.** El cuaderno obtiene el IPC mensual nacional mediante el CSV oficial de la tabla 76125 del INE. La copia local sirve de respaldo. [Tabla 76125](https://www.ine.es/jaxiT3/Tabla.htm?t=76125) · [Datos y reproducción](data/README.md)
 - **Restricciones:**  Las categorías del IPC son agregadas y no representan necesariamente los precios específicos pagados por cada usuario. Los presupuestos introducidos pueden tratarse localmente para evitar almacenar información personal.
 
 ### MVP
@@ -38,5 +38,7 @@
 
 - **Principal dificultad o incertidumbre:** Correspondencia entre las categorías introducidas por el usuario y las publicadas por el INE, así como la correcta interpretación de una inflación personalizada estimada.
 - **Qué necesitaría comprobar:** Disponibilidad y compatibilidad de las series históricas del IPC, cambios de base y clasificación, correspondencia entre categorías y facilidad de uso del formulario. Validar los cálculos con ejemplos reproducibles y comprobar si los usuarios encuentran útil el resultado.
-Principal dificultad o incertidumbre:** La calidad de los datos así como la información extra para detectar la probabilidad de incendio
-- **Qué necesitaría comprobar:** Calidad suficiente de los datos.
+
+### Entregas académicas
+
+- [Actividad 1 · Python, fuentes, EDA y limpieza](docs/entregas/01_python.md) — completada y entregada.

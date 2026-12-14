@@ -6,7 +6,7 @@ El alcance del MVP y los seis grupos del IPC acordados se describen en la [defin
 
 La **actividad 1 — Python, fuentes de datos, EDA y limpieza** está **completada y entregada**, según confirmación de un integrante del equipo. [Ficha de la entrega](entregas/01_python.md) · [Evidencias por requisito](requisitos_academicos.md)
 
-El siguiente hito académico es la **actividad 2 — SQL y capa Gold**. El punto de partida es el Silver generado a partir del CSV oficial del INE. Quedan por definir el modelo de datos y la carga SQL, y por verificar que Gold se pueda reconstruir y consultar con los controles correspondientes. [Salida Silver de referencia](../data/silver/ipc_nacional_grupos_2026-12-10.csv)
+El siguiente hito académico es la **actividad 2 — SQL y capa Gold**. El punto de partida es el Silver generado a partir del CSV oficial del INE. Quedan por definir el modelo de datos y la carga SQL, y por verificar que Gold se pueda reconstruir y consultar con los controles correspondientes. [Salida Silver de referencia](../data/silver/ipc_nacional_grupos_2026-12-10.csv) · [Flujo de Silver](../data/README.md)
 
 ## 2. Hitos académicos y del producto
 

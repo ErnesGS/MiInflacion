@@ -8,7 +8,7 @@ La estimación se refiere a los seis grupos incluidos en el MVP. El gasto real d
 
 ## 2. Fuente y grupos seleccionados
 
-La referencia actual es la tabla 76125 del INE, de ámbito nacional, periodicidad mensual y base 2025. Silver conserva `Índice`, `Variación mensual`, `Variación anual` y `Variación en lo que va de año`. El análisis de niveles del IPC usa `Índice`. Las tasas publicadas describen variaciones y se identifican por su medida. [Tabla 76125 del INE](https://www.ine.es/jaxiT3/Tabla.htm?t=76125) · [Prueba del esquema de Silver](../tests/test_ipc_silver.py)
+La referencia actual es la tabla 76125 del INE, de ámbito nacional, periodicidad mensual y base 2025. Silver conserva `Índice`, `Variación mensual`, `Variación anual` y `Variación en lo que va de año`. El análisis de niveles del IPC usa `Índice`. Las tasas publicadas describen variaciones y se identifican por su medida. [Tabla 76125 del INE](https://www.ine.es/jaxiT3/Tabla.htm?t=76125) · [Esquema de Silver](../data/README.md#qué-contiene-silver) · [Prueba del esquema de Silver](../tests/test_ipc_silver.py)
 
 El equipo ha acordado utilizar estos seis grupos de la clasificación ECOICOP ver. 2:
 

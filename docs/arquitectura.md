@@ -2,7 +2,7 @@
 
 ## 1. Punto de partida
 
-El cuaderno `notebooks/01_eda_ipc.ipynb` descarga por HTTP el CSV oficial de la tabla mensual 76125 del INE. La extracción puede guardarse como Bronze en `data/raw/`. Si falla la descarga, se puede usar la copia local de Bronze como respaldo. El cuaderno prepara el CSV fechado de Silver en `data/silver/` y conserva las cuatro medidas de la tabla para los grupos seleccionados. [Generación automatizada de Silver](../.github/workflows/ci.yml)
+El cuaderno `notebooks/01_eda_ipc.ipynb` descarga por HTTP el CSV oficial de la tabla mensual 76125 del INE. La extracción puede guardarse como Bronze en `data/raw/`. Si falla la descarga, se puede usar la copia local de Bronze como respaldo. El cuaderno prepara el CSV fechado de Silver en `data/silver/` y conserva las cuatro medidas de la tabla para los grupos seleccionados. [Flujo de datos y reproducción](../data/README.md) · [Generación automatizada de Silver](../.github/workflows/ci.yml)
 
 La actividad 2 parte del Silver existente para diseñar la carga SQL y una capa Gold consultable. El contrato de Gold y sus controles se definirán en esa actividad. [Hitos académicos](roadmap.md)
 
