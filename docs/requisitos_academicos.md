@@ -20,7 +20,7 @@ Los requisitos de esta actividad se extraen del enunciado `REF-01`. La sesión `
 | `ACA-A01-01` | [Silver de la entrega](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/data/silver/ipc_nacional_grupos.csv), [Silver del flujo vigente](../data/silver/ipc_nacional_grupos_2026-12-10.csv) y [control automatizado](https://github.com/ErnesGS/MiInflacion/actions/runs/48658217696). |
 | `ACA-A01-02` | [Ficha de la fuente](entregas/01_python.md#3-fichas-de-fuentes) y [muestra de referencia](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/data/raw/ipc_nacional_2026-11-22.csv). |
 | `ACA-A01-03` | [Cuaderno de referencia](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/notebooks/01_eda_ipc.ipynb) y [comparación antes/después](entregas/01_python.md#8-resultados-y-comparación-antesdespués). |
-| `ACA-A01-04` | [Ficha de entrega](entregas/01_python.md) y [generación automatizada de Silver](../.github/workflows/ci.yml). Queda pendiente integrar la actualización de la guía de datos y del índice de entregas. |
+| `ACA-A01-04` | [Ficha de entrega](entregas/01_python.md), [instrucciones de reproducción vigentes](../data/README.md), [índice de entregas](../README.md#entregas-académicas) y [generación automatizada de Silver](../.github/workflows/ci.yml). |
 
 ## Actividad 2. SQL, modelo de datos y capa Gold
 

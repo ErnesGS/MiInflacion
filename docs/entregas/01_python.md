@@ -4,14 +4,16 @@ Documento central de la entrega. Recoge la idea candidata, los datos que necesit
 
 ## Enlaces y evidencias
 
+Los enlaces a la muestra, al cuaderno y a las dependencias fijan la revisión de referencia de esta ficha. Para el flujo actual de generación de Silver, consulta las [instrucciones de datos](../../data/README.md).
+
 | Elemento | Enlace |
 | --- | --- |
 | Definición del producto | [README.md](../../README.md) |
-| Cuaderno ejecutable | [notebooks/01_eda_ipc.ipynb](../../notebooks/01_eda_ipc.ipynb) |
-| Bronze | [data/raw/ipc_nacional_2026-11-22.csv](../../data/raw/ipc_nacional_2026-11-22.csv) |
-| Silver | [data/silver/ipc_nacional_grupos.csv](../../data/silver/ipc_nacional_grupos.csv) |
-| Instrucciones de datos y reproducción | [data/README.md](../../data/README.md) |
-| Dependencias | [requirements.txt](../../requirements.txt) |
+| Cuaderno ejecutable | [notebooks/01_eda_ipc.ipynb](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/notebooks/01_eda_ipc.ipynb) |
+| Bronze | [data/raw/ipc_nacional_2026-11-22.csv](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/data/raw/ipc_nacional_2026-11-22.csv) |
+| Silver | [data/silver/ipc_nacional_grupos.csv](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/data/silver/ipc_nacional_grupos.csv) |
+| Instrucciones de reproducción de referencia | [data/README.md](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/data/README.md) |
+| Dependencias | [requirements.txt](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/requirements.txt) |
 | Ficheros excluidos del repositorio | [.gitignore](../../.gitignore) |
 
 ## 1. Idea candidata
@@ -61,7 +63,7 @@ El IPC nacional tiene más grupos (03 vestido y calzado, 05 muebles y hogar, 06 
 | CSV completo | [76125.csv](https://www.ine.es/jaxiT3/files/t/csv_bdsc/76125.csv) |
 | Método de esta muestra | Descarga manual del CSV separado por punto y coma |
 | Formato | CSV, separador `;`, decimal `,`, codificación cp1252 |
-| Fichero versionado | [data/raw/ipc_nacional_2026-11-22.csv](../../data/raw/ipc_nacional_2026-11-22.csv) |
+| Fichero versionado | [data/raw/ipc_nacional_2026-11-22.csv](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/data/raw/ipc_nacional_2026-11-22.csv) |
 | Fecha de consulta documentada | 22/11/2026 |
 | Última actualización indicada en la tabla | 13/11/2026 |
 | Método previsto de actualización | API JSON del INE (Implementada) |
@@ -124,7 +126,7 @@ Una fila es el valor del índice de un grupo ECOICOP para un mes y un ámbito. N
 
 ## 4. Código y reproducción
 
-El pipeline completo está en [notebooks/01_eda_ipc.ipynb](../../notebooks/01_eda_ipc.ipynb). El cuaderno se ejecuta de principio a fin y produce la tabla de análisis `muestra`; la última sección escribe la capa silver. No hay pasos manuales ocultos ni se sobrescribe el original de `data/raw/`.
+El pipeline completo está en [notebooks/01_eda_ipc.ipynb](https://github.com/ErnesGS/MiInflacion/blob/2fa1b046d8910b0f6d5246946630ff06ee91b63a/notebooks/01_eda_ipc.ipynb). El cuaderno se ejecuta de principio a fin y produce la tabla de análisis `muestra`; la última sección escribe la capa silver. No hay pasos manuales ocultos ni se sobrescribe el original de `data/raw/`.
 
 Correspondencia entre las secciones del cuaderno y el trabajo pedido:
 

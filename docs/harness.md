@@ -138,7 +138,7 @@ La primera ronda verificó ocho de los diez casos. Los dos pendientes se repitie
 | Corrección tras `REJECTED` | El Developer corrigió el único archivo autorizado en el ciclo 2 de 3. El Planner comprobó la procedencia del informe, delegó una nueva revisión independiente y registró el `APPROVED` del Reviewer. Mostró la evidencia por criterio y pidió la aprobación final en `AWAITING_FINAL_APPROVAL`. | Sesión «MiInflacion validacion: revalidacion-rejected», informes de las dos sesiones hijas y ficha de prueba. |
 | Issue sin asignar y PR sin revisión de compañeros | En la primera ejecución se comprobó que el Developer podía implementar con el issue sin asignar. En la repetición, `/close` comparó el commit base con el integrado, comprobó que el diff coincidía con el cambio revisado y solicitó autorización para preparar el registro de cierre. La ficha quedó en `AWAITING_CLOSE`. | Sesión «MiInflacion validacion: revalidacion-close_verified», diff de Git entre los dos commits y ficha de prueba. |
 
-Las comprobaciones de esta ronda usaron un issue, un PR y resultados de CI simulados. La fase 4 verificó posteriormente Pytest, Ruff y el registro de cierre de `TASK-1` en GitHub. En la fase 5 queda por verificar el recorrido completo en OpenCode con los tres integrantes, incluido `/close` sobre una tarea real.
+Las comprobaciones de esta ronda usaron un issue, un PR y resultados de CI simulados. Las fases 4 y 5 aportaron ejecuciones reales de Pytest y Ruff y registros de cierre integrados en GitHub. [Primera verificación de CI](../tasks/TASK-1.md) · [Cierre del piloto](#cierre-del-piloto)
 
 ## Piloto con los tres integrantes
 
@@ -147,12 +147,28 @@ Las comprobaciones de esta ronda usaron un issue, un PR y resultados de CI simul
 3. Un integrante elige una tarea pequeña del backlog y comunica el inicio en el issue. El equipo recorre la aprobación previa, la delegación, la revisión independiente, la aprobación final, la CI y la integración mediante PR. Los demás comprueban que `/status` y `/audit <issue>` reflejan las evidencias disponibles.
 4. Después de integrar el cambio, `/close <issue>` comprueba la trazabilidad y prepara el registro de cierre. El piloto termina cuando ese registro está integrado en `main` y constan las comprobaciones de los tres integrantes. [Flujo de trabajo](workflow.md)
 
+### Cierre del piloto
+
+El 13 de diciembre de 2026, José Manuel autorizó cerrar la fase 5 con las evidencias disponibles. Con esta decisión concluye la implementación inicial del harness. Los resultados cubren una tarea real y su trazabilidad en GitHub, con comprobaciones de OpenCode en una instalación.
+
+| Evidencia | Resultado observado |
+| --- | --- |
+| Harness compartido | El PR #4 incorporó a `main` los tres roles, los cinco comandos, la configuración, la documentación y las plantillas. El cierre de `TASK-5` quedó registrado por el PR #6. [PR #4](https://github.com/ErnesGS/MiInflacion/pull/4) · [PR #6](https://github.com/ErnesGS/MiInflacion/pull/6) |
+| Tarea piloto | La R1 de `TASK-7` acotó el cambio a `data/README.md`. En OpenCode 2.4.3, el Planner preparó la especificación y delegó la implementación y la revisión en sus respectivos subagentes. Las sesiones registraron los modelos efectivos de los tres roles. La ficha conserva las dos aprobaciones de José Manuel y el `APPROVED` del Reviewer para `f98327d`. [Ficha de TASK-7](../tasks/TASK-7.md) |
+| Integración y cierre | Pytest y Ruff pasaron para el PR #8 y el PR de seguimiento #9. Se confirmó que el contenido integrado coincide con el revisado. La ficha quedó en `COMPLETED` en `main`, el issue #7 se cerró y se eliminó la rama de implementación. [PR #8](https://github.com/ErnesGS/MiInflacion/pull/8) · [CI del PR #8](https://github.com/ErnesGS/MiInflacion/actions/runs/49165080843) · [PR #9](https://github.com/ErnesGS/MiInflacion/pull/9) · [CI del PR #9](https://github.com/ErnesGS/MiInflacion/actions/runs/49166356125) · [Issue #7](https://github.com/ErnesGS/MiInflacion/issues/7) |
+
+Las siguientes comprobaciones quedan como seguimiento tras el cierre:
+
+- **Instalaciones del equipo.** Falta el registro individual completo de los tres integrantes con la versión de OpenCode, la misma revisión de `main`, los roles y comandos disponibles y la ejecución de `/status` con el estado de Git antes y después. Tampoco consta `/audit 7` desde los otros equipos.
+- **Herencia del modelo.** El piloto registró los modelos efectivos de las sesiones de la tarea real. La prueba controlada de un subagente sin asignación propia figura en el cierre local de la fase 3 y queda por repetir durante el uso compartido del harness.
+- **Comando de cierre.** La ficha de `TASK-7` está integrada. Queda por documentar la ejecución de `/close 7` en OpenCode sobre la tarea real.
+- **Plantilla del PR.** El archivo está integrado en `main`. Queda por observar la precarga de sus apartados en el formulario de un nuevo PR. [Plantilla compartida](../.github/pull_request_template.md)
+- **Aviso de inicio en GitHub.** El issue #7 quedó vinculado al PR, y el aviso previo al inicio quedó pendiente. Se registra como desviación del piloto.
+
 ## Comprobaciones pendientes
 
 | Pendiente | Cómo se resuelve |
 | --- | --- |
-| Versiones de OpenCode de los otros integrantes | Confirmar versiones y validar una configuración compatible en sus equipos. |
-| Plantilla del PR | `.github/pull_request_template.md` está aprobada y guardada en local. Queda por incorporarla a `main` mediante un PR autorizado para que GitHub la cargue al abrir nuevos PR. |
 | Condiciones académicas de equipo y visibilidad del repositorio | Confirmar con el profesorado qué instrucciones se aplican a las próximas entregas y registrar la respuesta. |
 | Publicación de las fuentes académicas y versión de referencia | Confirmar qué copia v3 corresponde al adjunto de Classroom y qué condiciones se aplican antes de publicar los originales en GitHub. |
 | Evidencias de la actividad 2 | Verificar el modelo, la carga SQL, Gold y la documentación de entrega según el [registro de requisitos académicos](requisitos_academicos.md). |
@@ -171,5 +187,6 @@ Las comprobaciones de esta ronda usaron un issue, un PR y resultados de CI simul
 | 3, completada en local | 2 de diciembre de 2026 | Cierre aprobado en el chat de Codex. Se verificaron la selección personal, la herencia de modelo y los permisos por rol. OpenCode denegó al Developer editar fichas y archivos protegidos mediante sus herramientas de edición. La escritura desde la terminal solicitó aprobación. En una tarea ficticia, el Planner esperó la aprobación inicial, el Developer implementó el cambio y el Reviewer verificó los dos criterios en solo lectura. El Planner atribuyó el `APPROVED` al Reviewer y pidió la aprobación humana final. | Sesión «MiInflacion prueba de flujo completo fase 3» en OpenCode, con la ficha `TASK-999999`, el diff y la notificación vinculada a la sesión del Reviewer. La validación en los equipos de los otros integrantes queda para el piloto. |
 | 3, consolidación validada en local | 6 de diciembre de 2026 | Se autorizó en el chat de Codex el ajuste de permisos del Planner y la repetición de los dos casos pendientes. Ambos alcanzaron el resultado esperado en la simulación. | [Resultados locales](#resultados-locales-del-6-de-diciembre-de-2026). |
 | 4, cerrada con la plantilla pendiente de integrar | 10 de diciembre de 2026 | Cierre autorizado en el chat de Codex. El PR #2 incorporó la CI, las dependencias y la prueba del Silver. El PR #3 volvió a ejecutar con éxito Pytest y Ruff e integró el registro `COMPLETED` de `TASK-1`. Se cerró el issue #1, se retiró la rama de prueba y se verificó la protección activa de `main`. La plantilla del PR queda pendiente de incorporar a `main`. | [PR #2](https://github.com/ErnesGS/MiInflacion/pull/2) · [PR #3](https://github.com/ErnesGS/MiInflacion/pull/3) · [CI del PR #3](https://github.com/ErnesGS/MiInflacion/actions/runs/48658217696) · [Issue #1](https://github.com/ErnesGS/MiInflacion/issues/1) · [Ruleset](https://github.com/ErnesGS/MiInflacion/rules/29232319) |
+| 5, cerrada | 13 de diciembre de 2026 | José Manuel autorizó concluir la implementación inicial con las evidencias reunidas. El harness compartido se integró en `main` y `TASK-7` se cerró en GitHub. Las comprobaciones que carecen de registro durante el piloto quedan recogidas en el seguimiento. | [Cierre del piloto](#cierre-del-piloto) · [Ficha de TASK-7](../tasks/TASK-7.md) |
 
 Actualizar esta guía al cerrar cada fase con fecha, autorización, resultado, evidencia y bloqueos pendientes. Registrar los cambios de criterio en `docs/decisiones.md`.
