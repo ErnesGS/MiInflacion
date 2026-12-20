@@ -6,20 +6,16 @@ agent: planner
 Prepara el borrador de la tarea para el issue indicado en `$ARGUMENTS`.
 Sigue `AGENTS.md` y `docs/workflow.md`.
 
-1. Comprueba el número del issue, la rama, el estado de Git y el commit base.
-   Prepara la ficha aunque el issue esté sin asignar. Registra los
-   colaboradores cuando estén identificados. Si falta información que afecte
-   al alcance, pídela al usuario.
-2. Usa `tasks/_template.md` para definir el objetivo, el alcance, las rutas
-   autorizadas y los criterios de aceptación. Identifica las especificaciones
-   y pruebas protegidas. Vincula los requisitos académicos `ACA-…` cuando
-   correspondan.
-3. Define el plan de pruebas según `docs/workflow.md`. Incluye los casos
-   asociados a cada criterio, sus entradas y resultados esperados, y los
-   casos límite y tolerancias cuando proceda.
-4. Presenta el plan y pide aprobación explícita. Si existe una revisión
-   aprobada, conserva su contenido mientras el usuario evalúa la propuesta.
-   Tras la aprobación, registra la persona, la fecha y las referencias al
-   contenido exacto y a la aprobación.
-5. Termina tras la planificación. La implementación empieza por separado
-   con `/implement <issue>`.
+1. Acepta un único número positivo. Consulta `issue-view` y los avisos,
+   comprueba rama, base y cambios previos. La asignación es opcional.
+   Antes de editar, prepara o retoma la rama con autorización por operación.
+2. Prepara la ficha según la plantilla y el apartado 1 del flujo. Define
+   revisión, rama, base, rutas, criterios, pruebas y referencias académicas.
+   Si cambia una especificación registrada, conserva su rama y crea otra.
+3. Presenta el plan y espera la aprobación explícita. Completa la sección 2,
+   ejecuta `scope` y presenta la ficha exacta, la rama, la base y el token.
+   Con «Permitir una vez» ejecuta `commit-spec <token>`. Si falta el permiso,
+   mantén `AWAITING_APPROVAL`. Verifica `spec_commit` con `scope` y conserva el
+   SHA en el seguimiento, fuera de las secciones protegidas. Si ya hay un
+   registro válido, compruébalo sin repetir el commit.
+4. Termina sin delegar. La ejecución empieza con `/implement`.

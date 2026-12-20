@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -24,6 +25,35 @@ jobs:
 
       - name: Instalar dependencias
         run: python -m pip install -r requirements.txt nbclient==0.11.0
+
+      # Ambos jobs comparan el PR completo desde el ancestro común.
+      - &detect_harness
+        name: Detectar cambios del harness
+        id: harness
+        shell: python -I {0}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          import os
+          import subprocess
+
+          paths = [
+              ".opencode/", "opencode.jsonc", "AGENTS.md", "tasks/_template.md",
+              "docs/harness.md", "docs/harness-referencia.md", "docs/workflow.md",
+              ".github/workflows/ci.yml", ".github/pull_request_template.md", "requirements.txt",
+              "tasks/TASK-1.md", "tasks/TASK-5.md", "tasks/TASK-7.md",
+          ]
+          base, head = os.environ["BASE_SHA"], os.environ["HEAD_SHA"]
+          if not base or not head:
+              raise SystemExit("Faltan las referencias del PR.")
+
+          # Un renombrado cuenta como baja y alta, incluso al salir del harness.
+          diff = subprocess.run(["git", "diff", "--quiet", "--no-renames", f"{base}...{head}", "--", *paths])
+          if diff.returncode not in (0, 1):
+              raise SystemExit(f"No se pudo comparar el PR (git diff: {diff.returncode}).")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("changed=true" if diff.returncode else "changed=false", file=output)
 
       - name: Generar el CSV Silver desde el INE
         working-directory: notebooks
@@ -77,6 +107,12 @@ jobs:
       - name: Ejecutar pytest
         run: python -m pytest -q tests
 
+      - name: Ejecutar las pruebas del harness
+        if: ${{ !cancelled() && steps.harness.outputs.changed == 'true' }}
+        env:
+          MIINFLACION_TEST_DOCKER: "0"
+        run: python -m pytest -q .opencode/test_harness.py
+
   ruff:
     name: Ruff
     runs-on: ubuntu-24.04
@@ -85,6 +121,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -93,5 +130,13 @@ jobs:
       - name: Instalar Ruff
         run: python -m pip install ruff==0.17.6
 
+      - *detect_harness
+
       - name: Comprobar el código de las pruebas
         run: python -m ruff check --output-format=github tests
+
+      - name: Comprobar el código del harness
+        if: ${{ !cancelled() && steps.harness.outputs.changed == 'true' }}
+        run: >-
+          python -m ruff check --output-format=github
+          .opencode/planner_git.py .opencode/run_checks.py .opencode/test_harness.py
