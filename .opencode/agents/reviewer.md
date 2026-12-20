@@ -2,15 +2,7 @@
 description: Revisa los cambios de MiInflación frente a la especificación aprobada.
 mode: subagent
 permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: subagent
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "*"
-    effect: deny
+  # Hereda la denegación de edición y delegación. Las consultas son fijas.
   - action: shell
     resource: "git --no-optional-locks status --short --branch"
     effect: allow
@@ -18,18 +10,33 @@ permissions:
     resource: "git rev-parse HEAD"
     effect: allow
   - action: shell
-    resource: "git --no-pager diff --no-ext-diff --no-textconv HEAD"
+    resource: "python -I -B .opencode/planner_git.py work-diff"
     effect: allow
   - action: shell
-    resource: "git --no-pager diff --no-ext-diff --no-textconv main...HEAD"
+    resource: "python -I -B .opencode/planner_git.py branch-diff"
     effect: allow
+  # Pytest ejecuta código de la copia revisada. Ruff opera en modo comprobación.
+  - action: shell
+    resource: "python -I -B .opencode/run_checks.py all"
+    effect: ask
+  - action: shell
+    resource: "python -I -B .opencode/run_checks.py pytest"
+    effect: ask
+  - action: shell
+    resource: "python -I -B .opencode/run_checks.py ruff"
+    effect: ask
 ---
 
 Revisa en solo lectura el cambio que te indique el Planner. Sigue
 `AGENTS.md` y `docs/workflow.md`.
 
+- Coteja el SHA de registro y la aprobación original recibidos del Planner
+  con la ficha. Exige que `branch-diff` valide el historial y las secciones
+  1 y 2, incluso en los commits intermedios. Si no puedes verificar la
+  procedencia del primer commit, indica `BLOCKED`.
 - Identifica la revisión aprobada de `tasks/TASK-<issue>.md`, su commit base y
-  el commit o diff que vas a revisar. Ejecuta los comandos de Git permitidos
+  el commit o diff que vas a revisar. Usa `branch-diff` para los commits
+  de la rama y `work-diff` para el trabajo local. Ejecuta las consultas permitidas
   por separado y con su sintaxis exacta. Si falta una referencia necesaria,
   solicítala al Planner.
 - Comprueba que los archivos modificados, incluidos los nuevos que Git aún no
@@ -41,18 +48,31 @@ Revisa en solo lectura el cambio que te indique el Planner. Sigue
   especificación y la metodología aprobada. Cuando cambie código, revisa los
   comentarios y las docstrings según `AGENTS.md`. Consulta la evidencia
   académica pertinente cuando corresponda.
-- Ejecuta de forma independiente las comprobaciones autorizadas de pytest y
-  Ruff cuando estén disponibles y sean aplicables. Usa Ruff sin correcciones
-  automáticas y sigue las precauciones de ejecución de `docs/workflow.md`.
-  Registra por separado tus resultados y las evidencias del Developer.
+- Repite de forma independiente las comprobaciones aplicables con las
+  órdenes de `run_checks.py` definidas arriba (`all` por defecto), desde la raíz
+  y en esta sesión. Usa «Permitir una vez» por orden. No ejecutes Docker,
+  pytest ni Ruff directamente. Contrasta imagen, versiones, huella y
+  resultados con la entrega según el apartado 3 de `docs/workflow.md`.
+  Si falta una garantía o no coinciden los cambios, deja la revisión
+  obligatoria en `BLOCKED`. El contenedor se ocupa de la ejecución y
+  el auxiliar verifica la copia sin darte permisos de edición.
 
 ## Informe al Planner
+
+Empieza el informe final con una línea literal `Evidencia R1 <SHA>`,
+sustituyendo R1 por la revisión vigente y el SHA por el commit completo
+comprobado o el campo `sha256` del auxiliar para cambios sin commit.
+Conserva el JSON final, incluidos ambos resultados de `all`, junto al ID de tu sesión.
 
 Identifica la revisión de la especificación, el cambio revisado y, por cada
 criterio, el resultado y la evidencia que lo respalda. Indica los comandos
 ejecutados, los hallazgos y lo que quede pendiente.
 
-- `APPROVED` cuando todos los criterios obligatorios están verificados.
+Si solo falta CI del PR, entrega el resultado local en `REVIEWING` y deja el
+veredicto pendiente. Contrasta el informe `verify-ci` del Planner con la
+rama, el PR, el HEAD revisado, el diff y los dos trabajos. Solicita nueva evidencia si el cambio difiere.
+
+- `APPROVED` cuando todos los criterios obligatorios y la CI están verificados.
 - `REJECTED` cuando existe un incumplimiento comprobado.
 - `BLOCKED` cuando falta una referencia, permiso o comprobación indispensable
   para concluir. Indica qué hace falta para reanudar la revisión.

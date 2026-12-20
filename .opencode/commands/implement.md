@@ -6,28 +6,20 @@ agent: planner
 Continúa la tarea del issue indicado en `$ARGUMENTS` según `AGENTS.md`,
 `docs/workflow.md` y las instrucciones del Planner.
 
-1. Abre `tasks/TASK-<issue>.md`. Comprueba la rama, el commit base, el estado
-   de Git y la aprobación de la revisión exacta. Si falta aprobación,
-   solicítala y detente antes de delegar. Si hay que cambiar el alcance,
-   los criterios o las pruebas protegidas, pide una nueva aprobación antes
-   de continuar con la parte afectada. Un issue sin asignar puede
-   implementarse con la aprobación correspondiente.
-2. Antes de delegar o reanudar, consulta la ficha, Git, los avisos del issue
-   y las ramas o PR disponibles. Señala posibles solapamientos y qué quedó
-   pendiente de verificar. Comprueba qué resultados anteriores siguen
-   vigentes y continúa desde el último paso válido. Si la implementación
-   sigue vigente y falta la revisión, retoma la revisión.
-3. Delega al Developer el trabajo de implementación pendiente. Cuando
-   corresponda revisar, entrega al Reviewer la especificación aprobada, el
-   commit base, el diff y las evidencias del Developer. Espera el informe
-   efectivo de cada subagente. Comprueba de qué sesión procede antes de
-   registrarlo y avanzar.
-4. Actúa según el veredicto y el procedimiento de `docs/workflow.md`.
-   - `APPROVED`. Presenta los cambios y la evidencia por criterio. Solicita
-     aprobación humana explícita de la implementación revisada y espera.
-   - `REJECTED`. Coordina las correcciones dentro del alcance aprobado y
-     solicita una nueva revisión. Respeta el límite de ciclos del flujo
-     de trabajo.
-   - `BLOCKED`. Registra la causa, la evidencia disponible y lo pendiente.
-     Pide intervención humana cuando corresponda y espera a que se resuelva
-     la causa antes de repetir una delegación que dependa de ella.
+1. Acepta un único número positivo. Contrasta `tasks/TASK-<issue>.md`,
+   la revisión aprobada, sus referencias, la base y el estado de Git.
+   Exige `spec_commit` en `scope` y su correspondencia con la aprobación
+   original. Si falta, vuelve a `/task` sin delegar ni preparar archivos.
+   Comprueba solapamientos y recupera el último paso válido. Si falta
+   aprobación o cambia el alcance, detente antes de delegar.
+2. Aplica los apartados 2 y 3. Solicita «Permitir una vez» para cada
+   delegación al Developer. Si solo falta revisión, retómala. Cada rol
+   solicita sus pruebas en su sesión. Verifica procedencia, identidad del
+   cambio, imagen e integridad antes de registrar resultados.
+3. Si solo falta CI, mantén `REVIEWING`. Exige autorización explícita para
+   publicar el borrador y permisos puntuales según el apartado 5. Entrega
+   `verify-ci` al Reviewer para contrastar ese mismo cambio.
+4. Con `APPROVED` y CI satisfactoria, solicita aprobación final del HEAD.
+   No modifiques ese commit para registrar la aprobación. Ante `REJECTED`
+   vuelve al paso 2 dentro del límite de ciclos. Ante `BLOCKED` registra la
+   causa y espera su resolución. Solo la persona autorizada integra el PR.

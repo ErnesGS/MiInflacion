@@ -2,17 +2,22 @@
 
 Sustituye `XXX` por el número del issue de GitHub. Consulta el [flujo de trabajo](../docs/workflow.md) para registrar las transiciones, las comprobaciones y el cierre.
 
+Issue: #XXX
+
 - **Estado** — `DRAFT`.
-- **Issue** —
 - **Asignación y colaboradores**, si se conocen —
 - **Avisos de inicio en GitHub** — Referencias a los comentarios y a las partes del trabajo comunicadas.
-- **Ramas de trabajo y commit base de la especificación** —
+- **Ramas de trabajo** —
 - **Hito u objetivo relacionado** —
 - **Requisitos académicos `ACA-…`**, cuando correspondan —
 
 ## 1. Especificación
 
-- **Revisión** — `R1`.
+Revisión: R1
+
+Rama Git: issue-XXX-descripcion
+
+Base Git: <SHA completo del commit de partida>
 
 ### Petición y objetivo
 
@@ -26,7 +31,10 @@ Añade las decisiones, documentos y páginas de referencia necesarios para esta 
 
 - **Incluido** —
 - **Fuera de alcance** —
-- **Archivos o rutas autorizados** —
+- **Archivos autorizados** — Sustituye el ejemplo por los archivos exactos de producto. Incluye origen y destino de renombres. Conserva una única línea JSON con este prefijo.
+
+Rutas Git: ["data/README.md"]
+
 - **Especificaciones y pruebas aprobadas que deben conservarse** —
 
 ### Criterios de aceptación
@@ -53,18 +61,22 @@ Incluye solo los casos necesarios para comprobar los criterios. Indica los casos
 
 ## 2. Aprobación de la especificación
 
-- **Persona y fecha** — Pendiente.
-- **Revisión y referencia al contenido aprobado** — Pendiente.
-- **Referencia a la aprobación** — Pendiente.
+Persona: <nombre>
 
-Registra las evidencias posteriores en las siguientes secciones. Si se propone una nueva revisión, conserva la especificación aprobada mientras se decide sobre el cambio.
+Fecha: <AAAA-MM-DD>
+
+Revisión aprobada: R1
+
+Referencia a la aprobación: <referencia verificable a la aprobación explícita en la conversación>
 
 ## 3. Resultado de implementación
 
+- **Commit inicial de la especificación** — Anota el SHA verificado por `scope` después de registrar la ficha.
 - **Ejecución autorizada y número de ciclo** —
 - **Resumen y archivos afectados** —
 - **Commit o diff que identifica el cambio**, incluidos los archivos nuevos cuando proceda —
 - **Comandos y comprobaciones ejecutados, con sus resultados reales** —
+- **Evidencia Docker del Developer**, si aplica — Sesión, HEAD, SHA-256, ID de imagen y resultados JSON finales.
 - **Incidencias, desviaciones y correcciones** —
 - **Cambios de alcance, criterios o pruebas y referencia a su nueva aprobación**, si corresponde —
 - **Último estado válido y condición para reanudar**, si hay un bloqueo —
@@ -77,7 +89,11 @@ Registra las evidencias posteriores en las siguientes secciones. Si se propone u
 
 - **Revisión de la especificación y commit o diff comprobado** —
 - **Comprobaciones independientes y resultados reales** —
+- **Evidencia Docker del Reviewer**, si aplica — Sesión, resultados JSON propios y correspondencia de huella e imagen con la entrega.
 - **Hallazgos y comprobaciones pendientes** —
+- **Resultado local en REVIEWING** — Criterios, diff, incidencias y CI pendiente.
+- **Autorización de publicación del borrador** — Persona, fecha, referencia, rama y cambio autorizado. Separar de los permisos puntuales de OpenCode.
+- **Borrador y CI** — PR, HEAD, base, ejecución, SHA probado y resultados de Pytest y Ruff.
 - **Veredicto del Reviewer** — Pendiente. Registrar `APPROVED`, `REJECTED` o `BLOCKED` y la referencia al informe.
 
 ## 5. Aprobación final y cierre
@@ -85,7 +101,7 @@ Registra las evidencias posteriores en las siguientes secciones. Si se propone u
 - **Aprobación humana de la implementación revisada** — Persona, fecha, referencia al cambio revisado y a la aprobación.
 - **PR vinculados al issue** — Referencias a los PR y a las revisiones del cambio que cubren.
 - **Revisión del PR por otros integrantes**, si se solicita — Referencia y observaciones.
-- **CI** — Ejecución, revisión comprobada y resultados de pytest y Ruff.
+- **Confirmación previa al merge humano** — El HEAD coincide con la CI, el veredicto y la aprobación final.
 - **Integración** — Fecha y commit integrado.
 - **Evidencias adicionales o ficha de entrega académica**, si corresponde —
 - **Aprendizajes que convenga conservar** —

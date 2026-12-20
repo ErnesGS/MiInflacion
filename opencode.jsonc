@@ -2,22 +2,60 @@
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "planner",
 
-  // Permisos comunes que cada rol puede concretar.
+  // Las comprobaciones y cualquier formato se ejecutan por invocación explícita.
+  "automations": false,
+  "formatter": false,
+
+  // OpenCode 2.4.3 añade las excepciones de cada rol tras estas reglas.
   "permissions": [
-    { "action": "edit", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env*", "effect": "deny" },
+    { "action": "read", "resource": ".env.example", "effect": "allow" },
+    { "action": "read", "resource": "*/.env.example", "effect": "allow" },
+    { "action": "read", "resource": "*\\.env.example", "effect": "allow" },
+    { "action": "read", "resource": "*.env*/*", "effect": "deny" },
+    { "action": "read", "resource": "*.env*\\*", "effect": "deny" },
+    { "action": "read", "resource": ".git", "effect": "deny" },
+    { "action": "read", "resource": ".git/*", "effect": "deny" },
+    { "action": "read", "resource": "*/.git/*", "effect": "deny" },
+    // grep recibe una expresión y glob un patrón. No filtran aquí cada resultado.
+    { "action": "glob", "resource": "*", "effect": "deny" },
+    { "action": "grep", "resource": "*", "effect": "deny" },
+    { "action": "edit", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "*", "effect": "deny" },
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
     { "action": "subagent", "resource": "*", "effect": "deny" }
   ],
 
-  // Bloqueo de las invocaciones directas de push y merge.
+  // Los agentes incorporados quedan fuera del flujo compartido.
+  "agents": {
+    "build": { "disabled": true },
+    "plan": { "disabled": true },
+    "general": { "disabled": true },
+    "explore": { "disabled": true }
+  },
+
   "policies": [
+    // Las pruebas solo se delegan al auxiliar fijo. El CLI de Docker no se expone.
+    { "action": "tool.use", "resource": "shell:docker", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:docker *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:docker.exe *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:python -I -B -m pytest *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:python -I -B -m ruff *", "effect": "deny" },
+
+    // El Planner publica mediante planner_git.py con una solicitud puntual.
     { "action": "tool.use", "resource": "shell:git push", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git merge", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git merge *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:gh pr merge", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:gh pr merge *", "effect": "deny" },
+
+    // Veto también cuando una excepción del rol coincida con la misma ruta.
+    { "action": "tool.use", "resource": "edit:*.env*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/tests/test_ipc_silver.py", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*../*", "effect": "deny" },
 
     // Protege las definiciones, la configuración y las instrucciones del harness.
     { "action": "tool.use", "resource": "edit:.opencode/*", "effect": "deny" },
@@ -27,6 +65,28 @@
     { "action": "tool.use", "resource": "edit:opencode.jsonc", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*/opencode.jsonc", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:AGENTS.md", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:*/AGENTS.md", "effect": "deny" }
+    { "action": "tool.use", "resource": "edit:*/AGENTS.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:.git", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:.git/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:.github/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:tasks/_template.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:data/raw/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/harness.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/harness-referencia.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/harness-historial.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/workflow.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/arquitectura.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/metodologia.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/decisiones.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/requisitos_academicos.md", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/entregas/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:docs/references/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:tests/test_ipc_silver.py", "effect": "deny" },
+
+    // Limita el catálogo de herramientas a las vías evaluadas en este proyecto.
+    { "action": "tool.use", "resource": "opencode_worktree_remove:*", "effect": "deny" },
+    { "action": "tool.use", "resource": "execute:*", "effect": "deny" },
+    { "action": "plugin.use", "resource": "*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*", "effect": "deny" }
   ]
 }

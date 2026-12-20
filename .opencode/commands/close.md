@@ -6,18 +6,18 @@ agent: planner
 Comprueba el cierre de la tarea del issue indicado en `$ARGUMENTS` según
 `AGENTS.md` y `docs/workflow.md`.
 
-1. Localiza `tasks/TASK-<issue>.md`. Comprueba la revisión aprobada de la
-   especificación y la evidencia de cada criterio obligatorio.
-2. Verifica las aprobaciones explícitas del usuario sobre la especificación
-   y sobre la implementación revisada, el `APPROVED` del Reviewer y los
-   resultados satisfactorios de pytest y Ruff en la CI.
-3. Confirma la integración mediante el PR vinculado al issue y verifica que
-   las evidencias, las aprobaciones y la CI corresponden al cambio integrado.
-   Si se utilizó *squash* o *rebase*, contrasta el contenido pertinente. Si
-   falta evidencia o un cambio posterior invalida alguna comprobación, deja
-   la tarea pendiente y señala qué debe resolverse.
-4. Si se cumplen las condiciones, prepara el registro de cierre cuando esté
-   autorizado. Usa una rama de seguimiento desde `main` actualizado y un PR
-   que solo actualice la ficha, según `docs/workflow.md`. Registra la fecha de
-   integración y las referencias al PR original, al commit integrado y a la
-   CI. Verifica el cierre cuando ese registro quede integrado en `main`.
+1. Acepta un único número positivo. Distingue el PR original del de cierre.
+   Comprueba por criterio las dos aprobaciones, el permiso de publicación,
+   el `APPROVED` y la CI del mismo cambio según `docs/workflow.md`, apartado 5.
+2. Usa `pr-integration` para confirmar `MERGED` hacia `main`, `headRefOid`,
+   `mergeCommit.oid` y `mergedAt`. Verifica la CI original y compara la base
+   aprobada con el commit integrado mediante `diff`. Si falta un commit,
+   pide autorización explícita para `fetch-main` antes de repetir. Si falta
+   evidencia, conserva la tarea pendiente.
+3. Con autorización, prepara o retoma `issue-<n>-cierre` desde `origin/main`
+   actualizado. Conserva las secciones 1 y 2, también en fichas históricas.
+   Registra el commit de especificación original si existe, incluso tras
+   squash o rebase. No ejecutes `commit-spec` al cerrar. Solicita por
+   separado la publicación del borrador y los permisos de cada operación.
+   Reutiliza el PR de seguimiento si existe y contrasta su propia CI con
+   `verify-ci`. Confirma el cierre al verificarse el registro en `main`.
