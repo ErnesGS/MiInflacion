@@ -49,6 +49,10 @@ class VersionsTest(unittest.TestCase):
                 with self.subTest(package=name):
                     self.assertEqual(re.findall(rf"\b{name}==([^\s]+)", text), [version])
         self.assertIn("-r requirements.txt", ci)
+        for package in ("numpy", "pandas", "matplotlib", "matplotlib-inline"):
+            pin = next(line for line in deps.splitlines() if line.startswith(package + "=="))
+            self.assertIn(pin, recipe)
+            self.assertIn(f'("{package}", "{pin.split("==")[1]}")', checks.START)
 
 
 class IssueTest(unittest.TestCase):
@@ -612,6 +616,45 @@ class PlannerTest(unittest.TestCase):
         self.gh.assert_not_called()
 
 
+class NotebookTest(unittest.TestCase):
+    def test_cells(self):
+        spec = importlib.util.spec_from_file_location("cells", Path(__file__).with_name("notebook_checks.py"))
+        cells = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cells)
+        cells.ROOT = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for folder, factor in (("notebooks", 3), ("baseline", 2)):
+            path = cells.ROOT / folder / cells.NOTEBOOK
+            path.parent.mkdir()
+            code = [{"id": "multiply", "cell_type": "code", "source": [f"x *= {factor}"]},
+                    {"id": "add", "cell_type": "code", "source": "x += 1"},
+                    {"id": "fail", "cell_type": "code", "source": "raise RuntimeError('demo')"}]
+            path.write_text(json.dumps({"cells": code}))
+        for base, expected in ((True, 6), (False, 9)):
+            result = cells.ejecutar_celdas(["add", "multiply"], base=base, parametros={"x": 2})
+            self.assertEqual(result["x"], expected)
+        with self.assertRaises(NameError):
+            cells.ejecutar_celdas(["add"])
+        with self.assertRaises(RuntimeError):
+            cells.ejecutar_celdas(["fail"])
+        for ids in ([], ["missing"]):
+            with self.assertRaises(ValueError):
+                cells.ejecutar_celdas(ids)
+        path.write_text(json.dumps({"cells": code + code}))
+        with self.assertRaisesRegex(ValueError, "duplicado"):
+            cells.ejecutar_celdas(["add"], base=True)
+
+    def test_reference(self):
+        branch = "issue-12-doc"
+        task = f"## 1. Plan\nBase Git: {BASE}\nRama Git: {branch}\n## 2. Aprobación\nSí\n## 3. Fin"
+        with patch.object(checks, "git", side_effect=[BASE, task, "100644 blob abc", "demo"]):
+            reference, data = checks.notebook_reference(branch, HEAD, pr_base=BASE)
+        self.assertEqual(reference, {"commit": BASE, "sha256": hashlib.sha256(data).hexdigest()})
+        with patch.object(checks, "git", side_effect=[HEAD, task]), self.assertRaises(ValueError):
+            checks.notebook_reference(branch, HEAD, pr_base=BASE)
+        with patch.object(checks, "git", side_effect=[BASE, "120000 blob abc"]), self.assertRaises(ValueError):
+            checks.notebook_reference("main", HEAD)
+
+
 class ChecksTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
@@ -647,6 +690,31 @@ class ChecksTest(unittest.TestCase):
         self.assertIn("data/silver/sample.csv", report["pytest"]["inputs"])
         self.assertEqual(report["ruff"]["inputs"], [self.path])
         self.assertEqual(report["ruff"]["result"], "PASSED")
+
+    def test_notebook_batch(self):
+        manifest = checks.snapshot()
+        for path in checks.EXTRA | {"tests/test_notebook_demo.py", "data/raw/private.csv",
+                                   "notebooks/otro.ipynb", ".opencode/planner_git.py"}:
+            manifest["files"][path] = "d" * 64
+        reference = {"commit": BASE, "sha256": hashlib.sha256(b"demo").hexdigest()}
+        output = io.StringIO()
+        with (patch.object(checks, "docker_client"), patch.object(checks, "checked_image", return_value="img"),
+              patch.object(checks, "snapshot", side_effect=lambda: dict(manifest)),
+              patch.object(checks, "git", return_value="issue-12-demo"),
+              patch.object(checks, "notebook_reference", return_value=(reference, b"demo")),
+              patch.object(checks, "run_container", return_value=0) as run, redirect_stdout(output)):
+            self.assertEqual(checks.run_check("all"), 0)
+            report = json.loads(output.getvalue())
+            self.assertEqual(report["reference"], reference)
+            self.assertEqual([call.args[-1] for call in run.call_args_list], ["pytest", "ruff"])
+            tests = {self.path, "tests/test_notebook_demo.py"}
+            self.assertEqual(set(run.call_args_list[0].args[2]), tests | checks.EXTRA | {checks.BASELINE})
+            self.assertEqual(set(run.call_args_list[1].args[2]), tests)
+            self.assertEqual(checks.run_check("notebook"), 0)
+            self.assertEqual(run.call_args.args[-1], "notebook")
+            del manifest["files"][checks.NOTEBOOK]
+            with self.assertRaisesRegex(ValueError, "Faltan entradas"):
+                checks.run_check("notebook")
 
     def test_inventory(self):
         result = checks.snapshot()
@@ -719,6 +787,31 @@ class DockerTest(unittest.TestCase):
         digest = hashlib.sha256(self.path.read_bytes()).hexdigest()
         inputs = {"tests/test_probe.py": (digest, 0o644)}
         return checks.run_container(self.client, self.image, inputs, "pytest")
+
+    def test_notebook(self):
+        # La prueba ordinaria fallaría si el selector de notebooks la ejecutara.
+        self.path.write_text("def test_other(): assert False")
+        helper = ".opencode/notebook_checks.py"
+        (self.root / helper).parent.mkdir()
+        (self.root / helper).write_bytes(Path(__file__).with_name("notebook_checks.py").read_bytes())
+        current = self.root / checks.NOTEBOOK
+        current.parent.mkdir()
+        cell = {"id": "demo", "cell_type": "code", "source": "resultado = x + 1"}
+        current.write_text(json.dumps({"cells": [cell]}))
+        cell["source"] = "resultado = x"
+        baseline = json.dumps({"cells": [cell]}).encode()
+        probe = "tests/test_notebook_demo.py"
+        (self.root / probe).write_text("""
+from notebook_checks import ejecutar_celdas
+
+def test_versions():
+    for base, expected in [(False, 3), (True, 2)]:
+        assert ejecutar_celdas(["demo"], base=base, parametros={"x": 2})["resultado"] == expected
+""")
+        paths = [helper, checks.NOTEBOOK, probe, "tests/test_probe.py"]
+        inputs = {path: (sha, 0o644) for path, sha in checks.inventory(self.root, paths).items()}
+        inputs[checks.BASELINE] = (hashlib.sha256(baseline).hexdigest(), 0o644)
+        self.assertEqual(checks.run_container(self.client, self.image, inputs, "notebook", baseline=baseline), 0)
 
     def test_isolation(self):
         # Ni este archivo del host ni la credencial ficticia deben cruzar el límite.

@@ -157,8 +157,12 @@ autorizado. El Reviewer lo inspecciona en solo lectura.
    una vez» para `python -I -B .opencode/run_checks.py all` desde la raíz.
    Cada orden prueba el Silver local con pytest y después ejecuta Ruff sin
    corregir archivos, en contenedores independientes. Para un diagnóstico
-   o un criterio aislado, sustituye `all` por `pytest` o `ruff` con permiso
+   o un criterio aislado, sustituye `all` por `pytest`, `notebook` o `ruff` con permiso
    puntual. Cada rol mantiene su sesión original.
+   Si la ficha autoriza [pruebas de notebooks](harness-referencia.md#comprobaciones-de-notebooks),
+   incluye su archivo en las rutas aprobadas. `all` las ejecuta una sola vez.
+   Contrasta `reference.commit` con la base de la ficha y `reference.sha256`
+   entre ambas ejecuciones. Una diferencia sin justificar bloquea la evidencia.
 2. Guarda el JSON final emitido por el auxiliar y el código de salida junto
    al ID de sesión y al criterio. El Reviewer repite las órdenes por su
    cuenta. El Planner coteja HEAD, `sha256`, `image`, versiones e integridad

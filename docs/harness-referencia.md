@@ -60,7 +60,7 @@ columna indica para qué se habilita o qué riesgo motiva el límite.
 | `shell` de `issue-create` e `issue-comment` | ask | deny | deny | Una publicación por permiso, con destino y texto aprobados. |
 | `shell` de `commit-spec <token>` | ask | deny | deny | Permiso puntual tras la aprobación humana. Solo el primer commit local de la ficha. |
 | `shell` del auxiliar para fetch, ramas, índice, commits y PR | ask | deny | deny | Autorizar cada paso y el destino explícito. Para publicar exigir además la autorización del borrador. |
-| `shell` de `run_checks.py all`, `run_checks.py pytest` y `run_checks.py ruff` exactos | deny | ask | ask | Permiso por invocación en la sesión del rol. Cada prueba usa su propia copia en Docker. |
+| `shell` de `run_checks.py all`, `run_checks.py pytest`, `run_checks.py notebook` y `run_checks.py ruff` exactos | deny | ask | ask | Permiso por invocación en la sesión del rol. Cada prueba usa su propia copia en Docker. |
 | Docker directo, construcción de imágenes, pytest o Ruff en el host | deny | deny | deny | La persona prepara la imagen. Se evita exponer el motor o ejecutar código del cambio fuera del contenedor. |
 | Otras órdenes, Git de escritura directo, `gh`, merge y Ruff con `--fix` | deny | deny | deny | Evitar saltarse controles. La integración corresponde a la persona autorizada. |
 | `question` | allow | deny | deny | Centralizar aclaraciones en el Planner. Cada subagente informa a su padre. |
@@ -176,12 +176,12 @@ La construcción necesita acceso a Docker Hub y PyPI. No necesita el árbol
 del proyecto como contexto.
 
 ```powershell
-Get-Content -Raw -Encoding utf8 .opencode/Dockerfile.checks | docker --context desktop-linux build --provenance=false -t miinflacion-checks:r1 -
+Get-Content -Raw -Encoding utf8 .opencode/Dockerfile.checks | docker --context desktop-linux build --provenance=false -t miinflacion-checks:r2 -
 ```
 
-En Linux usa `docker build --provenance=false -t miinflacion-checks:r1 - < .opencode/Dockerfile.checks`
+En Linux usa `docker build --provenance=false -t miinflacion-checks:r2 - < .opencode/Dockerfile.checks`
 con el motor local predeterminado. Comprueba el ID con
-`docker image inspect miinflacion-checks:r1 --format '{{.Id}}'` en el mismo
+`docker image inspect miinflacion-checks:r2 --format '{{.Id}}'` en el mismo
 motor. Contrástalo con la evidencia de cada ejecución. El equipo debe
 confiar en ese motor y en la imagen creada por la persona responsable.
 La etiqueta identifica la receta, no autentica a quien la construyó.
@@ -196,12 +196,12 @@ python -I -B .opencode/run_checks.py all
 - `all` ejecuta pytest y Ruff en dos contenedores con el mismo inventario
   e imagen. El JSON contiene `checks.pytest` y `checks.ruff`. Un fallo
   ordinario permite el segundo diagnóstico. Un bloqueo interrumpe el lote.
-  Para una sola comprobación sustituye `all` por `pytest` o `ruff`.
+  Para una sola comprobación sustituye `all` por `pytest`, `notebook` o `ruff`.
 - El auxiliar comprueba el árbol, fija el ID de imagen local y calcula una
   huella con HEAD, estado del índice, archivos rastreados presentes,
-  eliminaciones y archivos nuevos visibles para Git. La base aprobada se
-  contrasta aparte. Solo transfiere `tests/` y, para pytest, los CSV de
-  `data/silver/`. Conserva los modos del índice y usa 0644 en archivos nuevos.
+  eliminaciones y archivos nuevos visibles para Git. La base aprobada
+  se comprueba al preparar el notebook de referencia. Transfiere `tests/` y,
+  para Pytest, los CSV Silver y las entradas de notebook cuando corresponda. Conserva los modos del índice y usa 0644 en archivos nuevos.
   No incorpora ignorados. Revisa las entradas y mantén los secretos fuera
   del árbol. El filtro por nombre no detecta secretos incrustados.
 - Un contenedor que nunca se inicia conserva un volumen anónimo. El auxiliar
@@ -212,7 +212,7 @@ python -I -B .opencode/run_checks.py all
   del usuario. Usa `/tmp` temporal de 128 MB, una CPU, 1 GB de memoria,
   128 procesos y 120 segundos para la ejecución. No descarga imágenes.
 - El contenedor comprueba Python 3.14.5, pytest 9.2.0 y Ruff 0.17.6.
-  Internamente usa `python -I -B -m pytest --disable-plugin-autoload -p no:cacheprovider -q tests`
+  Internamente usa `python -I -B -m pytest --disable-plugin-autoload -p no:cacheprovider -q -o pythonpath=.opencode tests`
   o `python -I -B -m ruff check --isolated --no-fix --no-cache tests`.
   Si una prueba futura necesita otros componentes o dependencias, revisa
   con el equipo las entradas permitidas y la imagen antes de ampliarlas.
@@ -224,6 +224,58 @@ python -I -B .opencode/run_checks.py all
   timeout normal. Si se detiene el motor o se mata el auxiliar desde fuera,
   una persona debe comprobar los recursos `miinflacion-check-*` antes de
   seguir. No uses limpiezas globales. Sigue [el flujo de revisión](workflow.md#preparar-y-atribuir-la-revisión-con-pruebas).
+
+### Comprobaciones de notebooks
+
+Autoriza el archivo `tests/test_notebook_<nombre>.py` en la ficha. Pytest lo
+descubre en `all` y `pytest`. Para ejecutar solo esos archivos usa
+`python -I -B .opencode/run_checks.py notebook`. Si no existen, la orden
+específica devuelve `BLOCKED`. Ruff conserva su alcance sobre `tests/`.
+
+Al detectar estas pruebas, R2 añade únicamente el EDA `notebooks/01_eda_ipc.ipynb`,
+el Bronze `data/raw/ipc_nacional_2026-12-10.csv`, el auxiliar protegido
+[notebook_checks.py](../.opencode/notebook_checks.py) y la referencia
+`baseline/01_eda_ipc.ipynb` a las entradas habituales de Pytest. El host
+lee el blob con Git sin cambiar el checkout. En la rama de tarea `scope`
+verifica la base aprobada. En mantenimiento y cierre se usa el ancestro común
+con `origin/main`. Si falta una referencia necesaria, detén la comprobación.
+
+El JSON incluye `reference.commit` y `reference.sha256` del notebook base
+(o `reference: null` sin estas pruebas). La huella del manifiesto incluye
+esa referencia. Cada rol contrasta también el ID de imagen. R2 incorpora
+NumPy, pandas, Matplotlib, matplotlib-inline e IPython. Usa el backend Agg
+por defecto y escribe cachés en `/tmp`.
+
+En las pruebas importa `ejecutar_celdas` y `BRONZE` desde `notebook_checks`.
+Este ejemplo aplica los filtros del EDA a una entrada local.
+
+```python
+import pandas as pd
+from notebook_checks import BRONZE, ejecutar_celdas
+
+
+def test_filtro():
+    datos = pd.read_csv(BRONZE, dtype="string")
+    estado = ejecutar_celdas(
+        ["aaf9dd01", "413fc619", "723bd18e", "56260dca"],
+        parametros={"bronze": datos, "LIMITAR_PERIODO_DATOS": True,
+                    "FECHA_INICIO": "2026M01", "FECHA_FIN": "2026M10"},
+    )
+    meses = estado["bronze"]["Periodo"]
+    assert not meses.empty and meses.between("2026M01", "2026M10").all()
+```
+
+Para comparar, repite con `base=True`, los mismos identificadores y una
+copia independiente de los datos. Cada llamada usa variables propias.
+Las celdas se ejecutan en el orden indicado y pueden sobrescribir parámetros.
+Selecciona solo Python ordinario sin descargas, escrituras ni magias de
+Jupyter. Un ID ausente o duplicado y los errores de celda hacen fallar la
+prueba. No ejecutes el auxiliar de celdas en el host del usuario.
+
+En CI, antes de Pytest se prepara el blob en el checkout temporal solo si
+hay pruebas de notebook. Se usa el ancestro común del PR y se cotejan la
+rama y la base de la ficha en ramas ordinarias. El runner de CI conserva
+la generación independiente de Silver desde el INE.
 
 ### Control del alcance
 
@@ -377,7 +429,7 @@ fichas históricas 1, 5 y 7 que leen las pruebas. Las demás fichas y
 `docs/harness-historial.md` por sí solas no activan los pasos adicionales.
 
 Cuando hay cambios en esas rutas, Pytest ejecuta `.opencode/test_harness.py`
-con `MIINFLACION_TEST_DOCKER=0` y Ruff revisa los tres auxiliares Python.
+con `MIINFLACION_TEST_DOCKER=0` y Ruff revisa los cuatro auxiliares Python.
 Las pruebas que requieren Docker se ejecutan [en local](#pruebas-de-mantenimiento-con-docker).
 
 ### Protección de main

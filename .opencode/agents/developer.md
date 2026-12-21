@@ -45,6 +45,9 @@ permissions:
     resource: "python -I -B .opencode/run_checks.py pytest"
     effect: ask
   - action: shell
+    resource: "python -I -B .opencode/run_checks.py notebook"
+    effect: ask
+  - action: shell
     resource: "python -I -B .opencode/run_checks.py ruff"
     effect: ask
 ---
@@ -74,6 +77,11 @@ el Planner. Sigue `AGENTS.md` y `docs/workflow.md`.
   comprobaciones sobre el cambio final antes de entregar las evidencias.
 - Entrega el diff al Planner para la revisión local previa al borrador.
   Distingue las comprobaciones locales de la CI pendiente del PR.
+
+Para pruebas de notebooks sigue `docs/harness-referencia.md`. `all` ya las
+incluye. Para aislarlas solicita `python -I -B .opencode/run_checks.py notebook`.
+Comprueba el commit y la huella de `reference` frente a la base aprobada.
+No ejecutes celdas en el host ni cambies las entradas protegidas.
 
 ## Informe al Planner
 
