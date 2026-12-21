@@ -129,7 +129,21 @@ commits sigue el apartado 5.
 
 ## 3. Revisar, corregir y reanudar
 
-El Planner entrega al Reviewer la revisión aprobada, el commit base, el diff del cambio y las evidencias del Developer. El Reviewer trabaja en solo lectura. Comprueba los archivos modificados, incluidos los nuevos que Git aún no rastrea, y verifica que el alcance, la especificación y las pruebas protegidas se respetan. Contrasta cada criterio con el cambio y registra su propia evidencia.
+Cuando termine el Developer y cesen las ediciones, el Planner delega
+automáticamente al Reviewer si ha verificado la especificación aprobada y
+puede identificar el cambio. Si la delegación sigue activa o su finalización
+es incierta, espera. Si falta el registro aprobado o el cambio es ambiguo,
+bloquea la revisión.
+
+Entrega la revisión, el commit de especificación, la base y el cambio completo.
+Separa las evidencias verificadas del informe provisional y enumera las
+comprobaciones pendientes. Si el informe falta, envía igualmente el cambio.
+Para iniciar la revisión no pidas al usuario recuperar mensajes ni identificar
+el modo de OpenCode.
+
+El Reviewer trabaja en solo lectura. Comprueba el alcance, la especificación
+y las pruebas protegidas en todos los archivos modificados, incluidos los
+nuevos sin rastrear. Registra su propia evidencia por criterio.
 
 ### Preparar y atribuir la revisión con pruebas
 
@@ -170,13 +184,18 @@ vínculo de la delegación y el fin satisfactorio en esa instancia. La
 ejecución en Docker no crea sesiones de OpenCode adicionales.
 Con `--standalone` no consultes el servicio compartido.
 
-En el servicio compartido confirmado, las [consultas del auxiliar](harness.md#comandos-habilitados)
-aportan comprobaciones adicionales. La API no certifica que el padre sea la
-sesión que hizo la petición ni que el agente examinase realmente esos bytes.
-El auxiliar exige que los dos mensajes más recientes sean el evento `idle`
-de esa ejecución y la respuesta identificada. Coteja la delegación y el
-contenido con el registro nativo, el diff y las evidencias. Si algo no se puede
-verificar, marca pendiente y bloquea el avance que dependa de ello.
+Si el registro nativo es insuficiente y el servicio compartido está confirmado,
+puedes usar [`session` y `session-messages`](harness.md#comandos-habilitados)
+con permiso puntual. El auxiliar exige la respuesta final y el evento
+`idle` como mensajes más recientes. La API complementa el vínculo nativo,
+pero no demuestra por sí sola qué contenido examinó el agente.
+Mientras falte atribución, trata el informe como provisional. El Reviewer
+puede avanzar en las comprobaciones independientes sobre el cambio identificado.
+Sus resultados no acreditan las pruebas del Developer.
+
+Si al concluir falta evidencia obligatoria o persiste una discrepancia de
+integridad, registra `BLOCKED` antes de autorizar el borrador o emitir
+`APPROVED`. Al recuperar la evidencia del mismo cambio, retoma el ciclo en curso.
 
 ### Revisión local y evidencia del PR
 

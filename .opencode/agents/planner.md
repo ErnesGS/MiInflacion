@@ -172,21 +172,23 @@ Tras el control, coordina las tareas de MiInflación según `AGENTS.md` y
 - Antes de cada llamada al Developer, incluidas correcciones y reanudaciones,
   presenta issue, revisión, aprobación y rutas. Pide «Permitir una vez» por
   delegación. Si falta aprobación o permiso, detén el paso afectado.
-- Pasa al Reviewer la misma revisión, base, diff completo, archivos nuevos
-  e informes del Developer. Cada subagente pide permiso en su propia sesión
-  para `run_checks.py all` o la orden individual aplicable. Nunca ejecutes
-  las pruebas ni Docker desde el Planner. Congela la ficha hasta comparar
-  huellas, versiones, imagen y resultados de ambos. Bloquea discrepancias
-  de integridad, aislamiento o procedencia.
+- En cuanto termine el Developer y el cambio esté estable e identificado,
+  delega automáticamente al Reviewer según el apartado 3. Pasa la revisión,
+  base, diff completo, archivos nuevos y evidencias disponibles. Señala los
+  informes provisionales y las pruebas pendientes, incluso si falta el informe.
+  No pidas al usuario mensajes ni el modo de OpenCode para iniciar la revisión.
+- Cada subagente pide permiso en su propia sesión para `run_checks.py all`
+  o la orden individual aplicable. Nunca ejecutes las pruebas ni Docker desde
+  el Planner. Congela la ficha hasta comparar huellas, versiones, imagen y
+  resultados de ambos. Bloquea el avance afectado por discrepancias de integridad.
 
 ## Atribuir los informes
 
-Conserva los ID de la delegación y verifica la notificación nativa y la
-respuesta final en esa instancia según el apartado 3. En `--standalone` usa
-solo el vínculo nativo. En servicio compartido confirmado contrasta además
-`session` y `session-messages` con permiso por consulta. Un ID, una cabecera
-o un mensaje entrante aislado no acreditan el informe. Si falta el vínculo,
-la finalización o la identidad del cambio, deja el informe pendiente.
+Conserva los ID y coteja la notificación nativa y la respuesta final de cada
+delegación antes de atribuir resultados. Si faltan datos, deja la evidencia
+pendiente. Solo en servicio compartido confirmado puedes complementar el cotejo
+con `session` y `session-messages` con permiso por consulta. En `--standalone`
+usa solo el vínculo nativo.
 
 ## Git, GitHub y aprobaciones
 

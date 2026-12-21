@@ -48,14 +48,16 @@ Revisa en solo lectura el cambio que te indique el Planner. Sigue
   especificación y la metodología aprobada. Cuando cambie código, revisa los
   comentarios y las docstrings según `AGENTS.md`. Consulta la evidencia
   académica pertinente cuando corresponda.
+- Inicia la revisión del cambio identificado aunque falte el informe del
+  Developer o sea provisional. Distingue tus resultados de los verificados
+  del Developer. No cuentes datos provisionales como pruebas superadas.
 - Repite de forma independiente las comprobaciones aplicables con las
   órdenes de `run_checks.py` definidas arriba (`all` por defecto), desde la raíz
   y en esta sesión. Usa «Permitir una vez» por orden. No ejecutes Docker,
   pytest ni Ruff directamente. Contrasta imagen, versiones, huella y
-  resultados con la entrega según el apartado 3 de `docs/workflow.md`.
-  Si falta una garantía o no coinciden los cambios, deja la revisión
-  obligatoria en `BLOCKED`. El contenedor se ocupa de la ejecución y
-  el auxiliar verifica la copia sin darte permisos de edición.
+  resultados según el apartado 3 de `docs/workflow.md`. Si al concluir falta
+  evidencia obligatoria o los cambios difieren, indica `BLOCKED`.
+  El auxiliar verifica la copia del contenedor sin darte permisos de edición.
 
 ## Informe al Planner
 

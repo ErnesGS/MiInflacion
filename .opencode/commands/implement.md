@@ -13,9 +13,11 @@ Continúa la tarea del issue indicado en `$ARGUMENTS` según `AGENTS.md`,
    Comprueba solapamientos y recupera el último paso válido. Si falta
    aprobación o cambia el alcance, detente antes de delegar.
 2. Aplica los apartados 2 y 3. Solicita «Permitir una vez» para cada
-   delegación al Developer. Si solo falta revisión, retómala. Cada rol
-   solicita sus pruebas en su sesión. Verifica procedencia, identidad del
-   cambio, imagen e integridad antes de registrar resultados.
+   delegación al Developer. Al terminar el Developer, delega automáticamente
+   la revisión del cambio identificado, incluso con el informe pendiente.
+   Si ya se inició, retómala. Cada rol solicita sus pruebas en su sesión.
+   Verifica procedencia, identidad del cambio, imagen e integridad antes
+   de dar por válidos los resultados.
 3. Si solo falta CI, mantén `REVIEWING`. Exige autorización explícita para
    publicar el borrador y permisos puntuales según el apartado 5. Entrega
    `verify-ci` al Reviewer para contrastar ese mismo cambio.
