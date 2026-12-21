@@ -1,4 +1,4 @@
-"""Expone al Planner operaciones concretas de Git, GitHub y OpenCode."""
+"""Expone al Planner operaciones concretas de Git y GitHub."""
 
 import argparse
 import hashlib
@@ -181,7 +181,7 @@ def fingerprint(branch, base, content):
 
 
 def validate_approval(approval, revision):
-    """Valida la constancia de aprobación. La identidad se coteja con la conversación."""
+    """Valida la constancia de aprobación. El Planner contrasta la decisión humana."""
     if field(approval, "Revisión aprobada") != revision:
         raise ValueError("La aprobación corresponde a otra revisión.")
     day = field(approval, "Fecha")
@@ -442,7 +442,7 @@ def published_branch():
     verify_task(git("show", f"{review.head}:{review.task}", capture=True), branch, review.protected)
     raw = git("diff", *DIFF_FLAGS, review.base, review.head, "--", capture=True)
     check_changes(raw, branch, review.allowed)
-    return branch, review.head
+    return branch, review
 
 
 def require_draft(branch):
@@ -456,7 +456,8 @@ def require_draft(branch):
 
 def publish():  # Vincula la rama de origen con un único destino homónimo.
     """Publica una única rama de trabajo con un refspec explícito."""
-    branch, head = published_branch()
+    branch, review = published_branch()
+    head = review.head
     verify_origin(pushing=True)
     require_draft(branch)
     ref = f"refs/heads/{branch}"
@@ -468,7 +469,8 @@ def publish():  # Vincula la rama de origen con un único destino homónimo.
 
 def create_pr():  # Contrasta el commit remoto antes de abrir el borrador.
     """Abre un borrador de la rama publicada con enlace al issue y a su ficha."""
-    branch, head = published_branch()
+    branch, review = published_branch()
+    head = review.head
     verify_origin()
     ref = f"refs/heads/{branch}"
     remote_head = git("ls-remote", "--exit-code", "origin", ref, capture=True).splitlines()
@@ -480,6 +482,8 @@ def create_pr():  # Contrasta el commit remoto antes de abrir el borrador.
     title = git("log", "-1", "--format=%s", head, capture=True).strip()
     url = f"https://{REPOSITORY}/blob/{head}/{task}"
     body = f"Refs #{issue}\n\nFicha, aprobaciones y evidencias: [{task}]({url})."
+    if review.registered:
+        body += f"\n\nEspecificación aprobada en {review.registered}."
     gh("pr", "create", "--draft", "--base", "main", "--head", branch, f"--title={title}", f"--body={body}")
 
 
@@ -520,18 +524,32 @@ def verify_ci(branch, number, run_id, head):
             or run_sha not in {head, merge}):
         raise ValueError("La ejecución de CI no corresponde al cambio revisado.")
 
+    # La base actual del PR puede avanzar mientras está en cola la ejecución.
+    run_base = linked[0]["base"].get("sha")
+    if run_base is not None and run_base != pr["baseRefOid"]:
+        raise ValueError("La base de la ejecución difiere de la del PR. Comprueba la CI vigente.")
+
     # El enlace del check actual evita aceptar una ejecución antigua del mismo SHA.
     # El SHA de Actions puede diferir del checkout temporal de integración.
     prefix = f"https://{REPOSITORY}/actions/runs/{run_id}/job/"
     checks = {}
+    active = execution["status"] in {"requested", "waiting", "pending", "queued", "in_progress"}
+    if not active and execution["status"] != "completed":
+        raise ValueError("Estado de CI desconocido.")
     for name in ("Pytest", "Ruff"):
         matches = [item for item in pr["statusCheckRollup"] if item.get("name") == name]
+        # Actions puede tardar en anunciar los dos trabajos. Un enlace ajeno
+        # o duplicado sigue siendo incompatible incluso mientras se espera.
+        if active and (not matches or (len(matches) == 1 and not matches[0].get("detailsUrl")
+                                       and matches[0].get("status") in {"QUEUED", "IN_PROGRESS", "PENDING"})):
+            checks[name] = "PENDING"
+            continue
         if (len(matches) != 1 or not re.fullmatch(
                 re.escape(prefix) + r"[1-9][0-9]*", matches[0].get("detailsUrl") or "")):
             raise ValueError(f"No se puede atribuir {name} a la ejecución actual del PR.")
         item = matches[0]
         checks[name] = item["conclusion"] if item["status"] == "COMPLETED" else "PENDING"
-    if execution["status"] != "completed" or "PENDING" in checks.values():
+    if active or "PENDING" in checks.values():
         result = "REVIEWING"
     elif execution["conclusion"] == "success" and all(c == "SUCCESS" for c in checks.values()):
         result = "PASSED"
@@ -539,7 +557,7 @@ def verify_ci(branch, number, run_id, head):
         result = "FAILED"
     return {"pr": pr["number"], "state": pr["state"], "draft": pr["isDraft"], "branch": branch,
             "head": head, "base": pr["baseRefOid"], "run": execution["id"], "attempt": execution["run_attempt"],
-            "run_sha": run_sha, "merge_candidate": merge, "checks": checks, "result": result}
+            "run_sha": run_sha, "run_base": run_base, "merge_candidate": merge, "checks": checks, "result": result}
 
 
 def close_pr(number):  # Verifica que el PR abierto pertenece a la rama activa.
@@ -555,61 +573,6 @@ def close_pr(number):  # Verifica que el PR abierto pertenece a la rama activa.
     gh("pr", "close", number)
 
 
-def session_data(suffix):
-    """Solo para el servicio compartido confirmado por la persona operadora."""
-    response = run("opencode", "api", "get", f"/api/session/{suffix}", capture=True)
-    data = json.loads(response).get("data")
-    if not isinstance(data, dict):
-        raise TypeError("Respuesta de sesión inesperada. Informe pendiente.")
-    return data
-
-
-def verify_session(parent, child, role):
-    """Contrasta las dos sesiones con el registro nativo de delegación."""
-    for value in (parent, child):
-        validated(r"ses_[A-Za-z0-9]+", value, "Sesión")
-    validated(r"developer|reviewer", role, "Rol")
-    owner = session_data(parent)
-    report = session_data(child)
-    times = report.get("time", {})
-    if (parent == child or owner.get("id") != parent or owner.get("agent") != "planner"
-            or report.get("id") != child or report.get("parentID") != parent
-            or report.get("agent") != role or report.get("outcome") != "succeeded"
-            or not times.get("idle") or times["idle"] < times.get("busy", 0)
-            or not owner.get("projectID") or owner["projectID"] != report.get("projectID")):
-        raise ValueError("Relación, rol o finalización sin verificar. Informe pendiente.")
-    for session in (owner, report):
-        directory = session.get("location", {}).get("directory")
-        if not directory or Path(directory).resolve() != ROOT:
-            raise ValueError("La sesión no pertenece a esta copia.")
-    return times
-
-
-def report_text(args):
-    """Devuelve solo el texto de la respuesta final indicada por la delegación."""
-    message = validated(r"msg_[A-Za-z0-9]+", args.message, "Mensaje")
-    validated(r"R[1-9][0-9]*", args.revision, "Revisión")
-    validated(r"[0-9a-f]{40}|[0-9a-f]{64}", args.change, "Identidad del cambio")
-    times = verify_session(args.parent, args.child, args.role)
-    # En 2.4.3 la última página empieza por el evento idle y la respuesta
-    # anterior. Si la forma o el orden cambian, exigir comprobación nativa.
-    response = run("opencode", "api", "get", f"/api/session/{args.child}/message?limit=2",
-                   capture=True)
-    idle, data = json.loads(response)["data"]
-    if idle.get("type") != "idle" or idle.get("time", {}).get("created") != times["idle"]:
-        raise ValueError("No se pudo confirmar el final de la ejecución.")
-    completed = data.get("time", {}).get("completed")
-    if (data.get("id") != message or data.get("agent") != args.role
-            or data.get("type") != "assistant" or data.get("finish") != "stop"
-            or data.get("error") or not completed or not times.get("busy")
-            or not times["busy"] <= completed <= times["idle"]):
-        raise ValueError("No se pudo atribuir la respuesta final.")
-    text = "\n".join(part["text"] for part in data.get("content", []) if part["type"] == "text")
-    if text.splitlines()[:1] != [f"Evidencia {args.revision} {args.change}"]:
-        raise ValueError("El informe no identifica la revisión y el cambio esperados.")
-    return text
-
-
 def display_diff(*revisions):
     """Excluye archivos de entorno en ambos lados, incluso en renombres."""
     git("--no-lazy-fetch", "diff", "--no-ext-diff", "--no-textconv", "--no-renames",
@@ -622,8 +585,7 @@ def parse_arguments():  # Limita las opciones disponibles al invocar el programa
     commands = parser.add_subparsers(dest="command", required=True)
     arguments = {
         "work-diff": (), "index-diff": (), "branch-diff": (),
-        "diff": ("base", "head"), "session": ("parent", "child", "role"),
-        "session-messages": ("parent", "child", "role", "message", "revision", "change"),
+        "diff": ("base", "head"),
         "issue-list": (), "issue-view": ("number",),
         "issue-create": ("title", "body"), "issue-comment": ("number", "body"),
         "verify-ci": ("branch", "number", "run_id", "head"),
@@ -645,7 +607,7 @@ def execute(args):  # Traduce la petición a una operación concreta.
     queries = {
         "issue-list": ("issue", "list"), "issue-view": ("issue", "view"),
         "pr-list": ("pr", "list"), "pr-view": ("pr", "view"),
-        "pr-integration": ("pr", "view"), "pr-checks": ("pr", "checks"),
+        "pr-integration": ("pr", "view"), "pr-checks": ("pr", "view"),
         "run-list": ("run", "list"), "run-view": ("run", "view"),
     }
     # Tras -- se reciben los textos literales, aunque empiecen por guiones.
@@ -654,8 +616,12 @@ def execute(args):  # Traduce la petición a una operación concreta.
     elif command in queries:
         target = [validated(r"[1-9][0-9]*", args.number, "Número")] if hasattr(args, "number") else []
         options = {
-            "issue-view": ["--comments"],
-            "pr-view": ["--comments"],
+            # --comments omite la descripción cuando OpenCode captura la salida.
+            "issue-list": ["--limit", "100", "--json", "number,title,url,assignees"],
+            "pr-list": ["--limit", "100", "--json", "number,title,url,headRefName,baseRefName,isDraft"],
+            "issue-view": ["--json", "number,title,body,url,state,assignees,comments"],
+            "pr-view": ["--json", PR_FIELDS + ",title,body,comments,reviews"],
+            "pr-checks": ["--json", "number,headRefOid,statusCheckRollup"],
             "pr-integration": ["--json", PR_FIELDS],
         }.get(command, [])
         gh(*queries[command], *target, *options)
@@ -683,12 +649,7 @@ def execute(args):  # Traduce la petición a una operación concreta.
         report = verify_ci(args.branch, args.number, args.run_id, args.head)
         print(json.dumps(report))
         if report["result"] != "PASSED":
-            raise SystemExit(1 if report["result"] == "FAILED" else 125)
-    elif command == "session":
-        verify_session(args.parent, args.child, args.role)
-        print(args.parent, args.child, args.role, "succeeded")
-    elif command == "session-messages":
-        print(report_text(args))
+            raise SystemExit(1 if report["result"] == "FAILED" else 8)
     elif command == "fetch-main":
         verify_origin()
         git(

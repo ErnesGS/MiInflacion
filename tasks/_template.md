@@ -76,7 +76,7 @@ Referencia a la aprobación: <referencia verificable a la aprobación explícita
 - **Resumen y archivos afectados** —
 - **Commit o diff que identifica el cambio**, incluidos los archivos nuevos cuando proceda —
 - **Comandos y comprobaciones ejecutados, con sus resultados reales** —
-- **Evidencia Docker del Developer**, si aplica — Sesión, HEAD, SHA-256, ID de imagen y resultados JSON finales.
+- **Evidencia Docker del Developer**, si aplica — Ciclo y JSON final con HEAD, `sha256`, `review_sha256`, imagen y resultados.
 - **Incidencias, desviaciones y correcciones** —
 - **Cambios de alcance, criterios o pruebas y referencia a su nueva aprobación**, si corresponde —
 - **Último estado válido y condición para reanudar**, si hay un bloqueo —
@@ -89,11 +89,11 @@ Referencia a la aprobación: <referencia verificable a la aprobación explícita
 
 - **Revisión de la especificación y commit o diff comprobado** —
 - **Comprobaciones independientes y resultados reales** —
-- **Evidencia Docker del Reviewer**, si aplica — Sesión, resultados JSON propios y correspondencia de huella e imagen con la entrega.
+- **Evidencia Docker del Reviewer**, si aplica — Ciclo, JSON final independiente y correspondencia con el cambio revisado.
 - **Hallazgos y comprobaciones pendientes** —
 - **Resultado local en REVIEWING** — Criterios, diff, incidencias y CI pendiente.
 - **Autorización de publicación del borrador** — Persona, fecha, referencia, rama y cambio autorizado. Separar de los permisos puntuales de OpenCode.
-- **Borrador y CI** — PR, HEAD, base, ejecución, SHA probado y resultados de Pytest y Ruff.
+- **Borrador y CI** — Al cerrar, conserva el enlace del PR y el JSON de `verify-ci` con HEAD, base, ejecución, intento y trabajos. Indica el SHA probado si se conoce.
 - **Veredicto del Reviewer** — Pendiente. Registrar `APPROVED`, `REJECTED` o `BLOCKED` y la referencia al informe.
 
 ## 5. Aprobación final y cierre

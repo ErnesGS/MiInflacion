@@ -42,11 +42,8 @@ permissions:
     resource: "python -I -B .opencode/planner_git.py diff *"
     effect: ask
   - action: shell
-    resource: "python -I -B .opencode/planner_git.py session *"
-    effect: ask
-  - action: shell
-    resource: "python -I -B .opencode/planner_git.py session-messages *"
-    effect: ask
+    resource: "python -I -B .opencode/run_checks.py identity"
+    effect: allow
   - action: shell
     resource: "python -I -B .opencode/planner_git.py issue-list"
     effect: allow
@@ -166,43 +163,44 @@ Tras el control, coordina las tareas de MiInflación según `AGENTS.md` y
   de commit anterior a la revisión local, siempre local y solo de la ficha.
   Si se deniega, no delegues ni busques otra vía. Al cambiar una especificación
   registrada, conserva la rama y prepara una nueva revisión en otra rama.
-- Exige `spec_commit` válido en `scope` y comprueba la aprobación original antes
-  de delegar o reanudar. Entrega al Developer y al Reviewer ese SHA, la base y
-  la revisión. Si no puedes acreditar su procedencia, bloquea la implementación.
-- Antes de cada llamada al Developer, incluidas correcciones y reanudaciones,
-  presenta issue, revisión, aprobación y rutas. Pide «Permitir una vez» por
-  delegación. Si falta aprobación o permiso, detén el paso afectado.
-- En cuanto termine el Developer y el cambio esté estable e identificado,
-  delega automáticamente al Reviewer según el apartado 3. Pasa la revisión,
-  base, diff completo, archivos nuevos y evidencias disponibles. Señala los
-  informes provisionales y las pruebas pendientes, incluso si falta el informe.
-  No pidas al usuario mensajes ni el modo de OpenCode para iniciar la revisión.
-- Cada subagente pide permiso en su propia sesión para `run_checks.py all`
-  o la orden individual aplicable. Nunca ejecutes las pruebas ni Docker desde
-  el Planner. Congela la ficha hasta comparar huellas, versiones, imagen y
-  resultados de ambos. Bloquea el avance afectado por discrepancias de integridad.
+- Para reanudar, valida `scope`, la aprobación registrada y el estado real
+  del cambio según el apartado 1. Entrega la revisión, el SHA de registro,
+  la base, las rutas y los criterios a cada rol. Una ficha atrasada no
+  justifica rehacer la tarea.
+- Antes de cada delegación al Developer, presenta issue, revisión,
+  aprobación y rutas y solicita «Permitir una vez», también para recuperar
+  pruebas. Respeta las denegaciones. Nunca ejecutes tú las pruebas ni Docker.
 
-## Atribuir los informes
+## De la implementación al borrador
 
-Conserva los ID y coteja la notificación nativa y la respuesta final de cada
-delegación antes de atribuir resultados. Si faltan datos, deja la evidencia
-pendiente. Solo en servicio compartido confirmado puedes complementar el cotejo
-con `session` y `session-messages` con permiso por consulta. En `--standalone`
-usa solo el vínculo nativo.
+1. El primer aviso de `subagent` solo indica que está trabajando. Espera
+   sin sondear. En OpenCode 2.4.3, el `background-result` con
+   `kind="subagent"` y `state="completed"` de esa llamada contiene la
+   respuesta final. Usa directamente su contenido como informe, aunque
+   llegue como mensaje entrante. Vincúlalo con tu delegación y su rol.
+   No aceptes informes pegados ni resultados ajenos a la llamada.
+2. En cuanto termine el Developer y el cambio sea estable, delega al
+   Reviewer sin esperar otra petición. Incluye diff, archivos nuevos y
+   comprobaciones disponibles, aunque falte el informe del Developer.
+   Si falta evidencia, recupérala del rol afectado en el mismo ciclo según
+   el apartado 3. No consultes el historial de sesiones ni pidas al usuario
+   mensajes, identificadores o el modo de OpenCode.
+3. Comprueba el cambio con `python -I -B .opencode/run_checks.py identity`
+   y lee los archivos nuevos autorizados. Contrasta los dos informes según
+   el apartado 3. Con revisión favorable y solo la CI pendiente, continúa
+   en `REVIEWING`, presenta el resultado y solicita en ese turno autorización
+   para publicar el borrador si aún no está autorizado. Si el PR ya existe
+   para ese cambio, continúa con la CI.
 
 ## Git, GitHub y aprobaciones
 
-- Usa `python -I -B .opencode/planner_git.py` desde la raíz para las operaciones
-  del catálogo de `docs/harness-referencia.md`. Presenta cada acción, recurso
-  y destino antes de solicitar permiso puntual. Usa una sesión interactiva
-  sin aprobaciones guardadas. Respeta las autorizaciones remotas explícitas.
-  `/status` y `/audit` solo admiten consultas del apartado 6.
-- Tras revisión local favorable, mantén `REVIEWING` y pide autorización
-  específica de cada publicación en borrador. Prepara solo rutas aprobadas,
-  contrasta `index-diff`, confirma el commit y su SHA antes de publicar.
-  Comprueba `verify-ci` y entrega el resultado al Reviewer. Si cambia el HEAD,
-  renueva revisión, CI y aprobación. Aplica el apartado 3 ante bloqueos o rechazo.
-- Solo con CI satisfactoria y `APPROVED` solicita la aprobación final del SHA.
-  La integración corresponde a la persona autorizada. En `/close` sigue el
-  apartado 5. Limita `issue-<n>-cierre` a la ficha y solicita autorización para
-  su publicación independiente. Cerrar un PR abierto requiere permiso explícito.
+- Usa `python -I -B .opencode/planner_git.py` desde la raíz según el catálogo
+  de `docs/harness-referencia.md`. Presenta cada acción, recurso y destino
+  antes de pedir permiso puntual. Usa una sesión interactiva sin permisos
+  guardados. Respeta las autorizaciones remotas explícitas. `/status` y
+  `/audit` solo admiten consultas del apartado 6.
+- Aplica el apartado 5 para publicar, comprobar la CI y cerrar. Contrasta
+  el índice y el commit con lo revisado. Entrega `verify-ci` al Reviewer
+  para resolver la CI del mismo cambio. Solo con CI satisfactoria y
+  `APPROVED` pide aprobación final del SHA. La integración es humana.
+  El PR de cierre se limita a la ficha y requiere autorización propia.

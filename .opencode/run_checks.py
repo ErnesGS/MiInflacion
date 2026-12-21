@@ -134,10 +134,30 @@ def snapshot():
         modes[path] = int(mode[-3:], 8)
     names = (modes.keys() - files("ls-files", "--deleted")) | new
     return {
+        "branch": git("branch", "--show-current").strip(),
         "head": head, "untracked": sorted(new), "files": inventory(ROOT, names),
         "deleted": sorted(files("ls-tree", "-r", "--name-only", head) - names),
         "index": hashlib.sha256(index.encode()).hexdigest(), "modes": modes,
     }
+
+
+def review_identity(manifest):
+    """Identifica los archivos revisados aunque cambien el índice, HEAD o el seguimiento."""
+    branch = manifest["branch"]
+    task = registered = None
+    if branch.startswith("issue-"):
+        planner = runpy.run_path(str(ROOT / ".opencode/planner_git.py"))
+        if planner["WORK_BRANCH"].fullmatch(branch) and not planner["close_task"](branch):
+            # Solo se excluye la ficha tras validar sus secciones 1 y 2 y su historial.
+            review = planner["scope"](branch)
+            if review.head != manifest["head"] or not review.registered:
+                raise ValueError("Revisa el registro y HEAD antes de comparar el cambio.")
+            task, registered = review.task, review.registered
+    files = {path: (sha, manifest["modes"].get(path, 0o644))
+             for path, sha in manifest["files"].items() if path != task}
+    content = json.dumps([branch, registered, files], sort_keys=True).encode()
+    return {"branch": branch, "head": manifest["head"], "spec_commit": registered,
+            "review_sha256": hashlib.sha256(content).hexdigest()}
 
 
 def docker_client(config):
@@ -265,6 +285,7 @@ def run_check(check):
         client = docker_client(Path(folder) / "docker")
         image = checked_image(client)
         manifest = snapshot()
+        identity = review_identity(manifest)
         reference = baseline = None
         has_tests = any(re.fullmatch(r"tests/test_notebook_[^/]*[.]py", path) for path in manifest["files"])
         if check == "notebook" and not has_tests:
@@ -273,7 +294,7 @@ def run_check(check):
             missing = EXTRA - manifest["files"].keys()
             if missing:
                 raise ValueError(f"Faltan entradas del notebook: {sorted(missing)}")
-            branch = git("symbolic-ref", "--short", "HEAD").strip()
+            branch = manifest["branch"]
             reference, baseline = notebook_reference(branch, manifest["head"])
             manifest["reference"] = reference
 
@@ -298,8 +319,6 @@ def run_check(check):
                 code = run_container(client, image, inputs, name)
             current = snapshot()
             if reference:
-                if git("symbolic-ref", "--short", "HEAD").strip() != branch:
-                    raise ValueError("Cambió la rama durante las pruebas.")
                 current["reference"], _ = notebook_reference(branch, current["head"])
             if current != manifest:
                 raise ValueError("Cambió el checkout. Descarta los resultados.")
@@ -310,7 +329,7 @@ def run_check(check):
     print(json.dumps({
         "check": check, "result": "PASSED" if code == 0 else "FAILED", "exit": code,
         "reference": reference,
-        "head": manifest["head"], "sha256": digest, "image": image,
+        **identity, "sha256": digest, "image": image,
         "python": VERSIONS[0], "pytest": VERSIONS[1], "ruff": VERSIONS[2],
         **({"checks": results} if check == "all" else {"inputs": results[check]["inputs"]}),
         "untracked": manifest["untracked"],
@@ -321,13 +340,19 @@ def run_check(check):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("action", choices=["preflight", "all", *CHECKS])
+    parser.add_argument("action", choices=["preflight", "identity", "all", *CHECKS])
     args = parser.parse_args()
     if Path.cwd().resolve() != ROOT:
         parser.error("Ejecuta el auxiliar desde la raíz.")
     if args.action == "preflight":
         preflight(ROOT)
         print("Sin alias ni archivos de entorno detectados fuera de .git.")
+        return 0
+    if args.action == "identity":
+        # Consulta local del Planner. No arranca Docker ni ejecuta código de producto.
+        manifest = snapshot()
+        print(json.dumps({**review_identity(manifest), "untracked": manifest["untracked"],
+                          "deleted": manifest["deleted"]}))
         return 0
     return run_check(args.action)
 

@@ -62,8 +62,7 @@ que el integrante les asigne uno propio.
 
 El Planner usa [`planner_git.py`](../.opencode/planner_git.py) para preparar
 ramas, índice, commits y PR. Comprueba el destino antes de autorizar cada
-operación. El [catálogo de órdenes](harness-referencia.md#comandos-habilitados)
-incluye las consultas para verificar el origen de los informes.
+operación. [Catálogo de órdenes](harness-referencia.md#comandos-habilitados).
 
 ## Qué revisar antes de aprobar
 
@@ -85,9 +84,10 @@ una vez por equipo y versión. Developer y Reviewer solicitan cada uno
 `python -I -B .opencode/run_checks.py all`. Pytest y Ruff se ejecutan por separado.
 Cada ejecución usa una copia desechable de solo lectura, sin red externa ni credenciales del usuario.
 
-El Planner [verifica el origen de ambos informes y las pruebas](workflow.md#preparar-y-atribuir-la-revisión-con-pruebas)
-y compara resultados, commit, huella, imagen y versiones. Ante `FAILED`,
-investiga el fallo. Ante `BLOCKED` o evidencia insuficiente, detén el paso afectado.
+El Planner usa la [entrega directa de cada rol](workflow.md#preparar-y-atribuir-la-revisión-con-pruebas)
+y contrasta el contenido con `run_checks.py identity`. Si falta evidencia, la
+recupera del rol afectado. No necesitas abrir sesiones ni copiar mensajes.
+La ficha puede actualizarse después de comparar ambos resultados.
 
 Con la imagen R2, `all` incluye las pruebas `tests/test_notebook_*.py`.
 Para aislarlas solicita `python -I -B .opencode/run_checks.py notebook`.

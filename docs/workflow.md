@@ -74,10 +74,15 @@ Rutas Git: ["data/README.md"]
    la presentación y renueva la aprobación afectada antes de volver a pedir permiso.
 4. Confirma con `scope` que `spec_commit` coincide con el SHA devuelto,
    registra `APPROVED` y anota ese SHA en la sección 3 con permiso. Conserva
-   la referencia en la sesión hasta incluirla en el seguimiento. Antes de
-   delegar o reanudar, coteja siempre el registro de Git y la evidencia
-   humana original, también al recuperar una rama de otro integrante.
-   Si falta cualquiera de las dos, detente. Nunca repitas un commit existente.
+   la referencia de la decisión junto al contenido aprobado.
+
+Al reanudar, valida con `scope` el primer commit, la rama y la revisión.
+Contrasta persona, fecha, referencia y secciones protegidas con la aprobación
+ya verificada y registrada. No exijas volver a abrir el chat. Git preserva el
+contenido, pero no prueba quién lo autorizó. Si la constancia es insuficiente,
+presenta la misma revisión para confirmación humana explícita y anótala en el
+seguimiento, sin repetir el commit. Ante contradicciones o cambios de alcance,
+detén la parte afectada y resuélvelos antes de delegar.
 
 El [control del alcance](harness-referencia.md#control-del-alcance) protege
 las secciones 1 y 2. El estado escrito en la cabecera puede ir por detrás del
@@ -121,108 +126,87 @@ Si la solicitud se rechaza, deja la implementación pendiente.
 
 El Developer implementa dentro de las rutas autorizadas y desarrolla las pruebas previstas. Cuando proceda aplicar TDD, escribe primero la prueba, comprueba que detecta el problema, implementa el cambio y vuelve a ejecutarla. Conserva las comprobaciones protegidas y solicita aprobación previa para cualquier modificación justificada. Cuando corresponda una comprobación manual, registra su procedimiento, resultado esperado y evidencia.
 
-El Developer entrega el diff, los archivos nuevos que Git aún no rastrea,
-los comandos ejecutados, los resultados por criterio y las incidencias. El
-Planner identifica la sesión delegada y conserva el informe en la conversación
-hasta comparar las dos entregas. La preparación de la implementación y sus
-commits sigue el apartado 5.
-
 ## 3. Revisar, corregir y reanudar
 
-Cuando termine el Developer y cesen las ediciones, el Planner delega
-automáticamente al Reviewer si ha verificado la especificación aprobada y
-puede identificar el cambio. Si la delegación sigue activa o su finalización
-es incierta, espera. Si falta el registro aprobado o el cambio es ambiguo,
-bloquea la revisión.
+El Planner comprueba el estado real antes de delegar. Si la implementación
+ya existe, conserva lo válido y retoma el paso pendiente aunque la ficha
+todavía indique «No iniciada». No solapes ediciones ni repitas una delegación
+activa. Al terminar el Developer, con el registro verificado y el cambio
+estable, inicia automáticamente la revisión, incluso si falta su informe.
 
-Entrega la revisión, el commit de especificación, la base y el cambio completo.
-Separa las evidencias verificadas del informe provisional y enumera las
-comprobaciones pendientes. Si el informe falta, envía igualmente el cambio.
-Para iniciar la revisión no pidas al usuario recuperar mensajes ni identificar
-el modo de OpenCode.
-
-El Reviewer trabaja en solo lectura. Comprueba el alcance, la especificación
-y las pruebas protegidas en todos los archivos modificados, incluidos los
-nuevos sin rastrear. Registra su propia evidencia por criterio.
+Entrega a cada rol issue, revisión, ciclo, base, `spec_commit`, criterios y
+rutas. Para identificar el cambio combina estado de Git, `work-diff`,
+`index-diff` del Planner y cambios ya registrados en la rama (`branch-diff`
+del Reviewer). Los diffs omiten los archivos sin rastrear. Comprueba la lista
+`untracked` de `identity` y lee íntegramente cada archivo nuevo autorizado con
+`read`. Si una ruta está fuera de alcance, acláralo antes de continuar.
+Si ya hay un PR para este cambio, retoma la CI o el veredicto pendiente
+sin volver a publicar.
 
 ### Preparar y atribuir la revisión con pruebas
 
-La persona prepara [la imagen de pruebas](harness.md#pruebas-locales-en-docker)
-una vez por equipo y versión. El Planner mantiene la sesión y las delegaciones
-originales. Entrega la revisión aprobada, base, HEAD, diff del índice y del
-árbol, archivos nuevos y criterios. El Developer edita en el checkout
-autorizado. El Reviewer lo inspecciona en solo lectura.
+1. [Prepara la imagen](harness.md#pruebas-locales-en-docker) una vez por
+   equipo y versión. Antes de probar, registra el inicio si procede y
+   congela la ficha hasta comparar ambas entregas. Developer y Reviewer
+   solicitan cada uno «Permitir una vez» en su propia delegación para
+   `python -I -B .opencode/run_checks.py all`. La revisión es independiente.
+   Usa `pytest`, `notebook` o `ruff` para diagnósticos o comprobaciones aisladas.
+   Sigue la [referencia de notebooks](harness-referencia.md#comprobaciones-de-notebooks).
+2. Cada rol entrega el resultado por criterio, el diff o commit identificado,
+   archivos nuevos, incidencias, comprobaciones y JSON final con código de
+   salida. **La respuesta final recibida directamente de la delegación
+   terminada es el informe.** Asóciala al rol, issue, revisión y ciclo de la
+   llamada. En OpenCode 2.4.3 usa el contenido de `background-result`
+   completado para esa llamada. Si hay identificadores disponibles, úsalos
+   para vincularla y descarta contradicciones. No exijas otra lectura,
+   identificadores adicionales, cabecera literal ni modo de arranque.
+   Un mensaje pegado, una notificación sin resultado o
+   una huella aislada no acreditan una entrega.
+3. El Planner ejecuta `python -I -B .opencode/run_checks.py identity` y
+   contrasta rama, registro y `review_sha256` con los informes. Para dos
+   ejecuciones de `all` sobre la misma copia comprueba también HEAD, `sha256`,
+   imagen, versiones, entradas, referencia y resultados de ambos trabajos.
+   Exige salida 0, `PASSED`, `integrity` y `cleanup` en `OK`. Para notebooks
+   exige `reference.commit` igual a la base y la misma `reference.sha256`.
+   Las órdenes parciales no acreditan una cobertura mayor. Si cambia el
+   manifiesto, justifica la diferencia con el diff y la [identidad del
+   contenido](harness-referencia.md#identidad-del-cambio). Investiga toda
+   discrepancia sin explicar antes de avanzar.
+4. Registra juntos los resultados y el último paso válido con permiso.
+   Con `FAILED`, analiza y corrige el incumplimiento. Ante aislamiento,
+   integridad o limpieza inciertos, detén la prueba afectada. Nunca ejecutes
+   las pruebas en el host. La descarga del INE y la generación de Silver
+   se verifican en CI.
 
-1. Sin ediciones simultáneas, Developer y Reviewer piden cada uno «Permitir
-   una vez» para `python -I -B .opencode/run_checks.py all` desde la raíz.
-   Cada orden prueba el Silver local con pytest y después ejecuta Ruff sin
-   corregir archivos, en contenedores independientes. Para un diagnóstico
-   o un criterio aislado, sustituye `all` por `pytest`, `notebook` o `ruff` con permiso
-   puntual. Cada rol mantiene su sesión original.
-   Si la ficha autoriza [pruebas de notebooks](harness-referencia.md#comprobaciones-de-notebooks),
-   incluye su archivo en las rutas aprobadas. `all` las ejecuta una sola vez.
-   Contrasta `reference.commit` con la base de la ficha y `reference.sha256`
-   entre ambas ejecuciones. Una diferencia sin justificar bloquea la evidencia.
-2. Guarda el JSON final emitido por el auxiliar y el código de salida junto
-   al ID de sesión y al criterio. El Reviewer repite las órdenes por su
-   cuenta. El Planner coteja HEAD, `sha256`, `image`, versiones e integridad
-   de ambas entregas finales. Para `all` exige los dos resultados de `checks`. Conserva la trazabilidad del diff aprobado y
-   congela la ficha mientras se comparan las huellas. Registra el seguimiento
-   después. Al cambiar entradas o código, repite sobre la nueva revisión.
-3. `FAILED` exige analizar la salida y corregir el incumplimiento o aclarar
-   la incidencia. Ante `BLOCKED`, falta de evidencia, autorización denegada,
-   limpieza incierta o diferencias sin justificar, detén el paso afectado.
-   Si es obligatorio, registra `BLOCKED`. No cambies los comandos ni ejecutes
-   pruebas sobre el host. La persona responsable resuelve el impedimento
-   antes de reanudar. Las descargas del INE y la generación de un Silver
-   nuevo siguen verificándose en CI.
+### Recuperación y veredicto
 
-### Procedencia de los informes
+Si falta una entrega, está truncada o se perdió el contexto, usa primero el
+registro que ya verificaste para el mismo cambio. Si es insuficiente, solicita
+al rol afectado que complete el dato o renueve su propia comprobación sin
+editar. Si la delegación terminó y no puede retomarse, abre otra para esa
+verificación con los permisos habituales. Conserva el ciclo y la evidencia
+independiente válida. No pidas al usuario recuperar sesiones ni repitas una
+orden denegada. Si el intento dirigido no resuelve la carencia, explica qué
+falta y espera antes de repetirlo. Nunca publiques con evidencia obligatoria
+ausente o contradictoria.
 
-Al delegar registra en la sesión original los ID de padre e hija, rol, ciclo,
-revisión, base y cambio. Para un diff sin commit usa el SHA-256 del manifiesto
-final verificado. Coteja la notificación nativa, el último mensaje final del
-rol, su ID y su primera línea `Evidencia R1 <SHA>` con esos datos. Un mensaje
-entrante, un ID o una cabecera por sí solos son insuficientes. Exige el
-vínculo de la delegación y el fin satisfactorio en esa instancia. La
-ejecución en Docker no crea sesiones de OpenCode adicionales.
-Con `--standalone` no consultes el servicio compartido.
-
-Si el registro nativo es insuficiente y el servicio compartido está confirmado,
-puedes usar [`session` y `session-messages`](harness.md#comandos-habilitados)
-con permiso puntual. El auxiliar exige la respuesta final y el evento
-`idle` como mensajes más recientes. La API complementa el vínculo nativo,
-pero no demuestra por sí sola qué contenido examinó el agente.
-Mientras falte atribución, trata el informe como provisional. El Reviewer
-puede avanzar en las comprobaciones independientes sobre el cambio identificado.
-Sus resultados no acreditan las pruebas del Developer.
-
-Si al concluir falta evidencia obligatoria o persiste una discrepancia de
-integridad, registra `BLOCKED` antes de autorizar el borrador o emitir
-`APPROVED`. Al recuperar la evidencia del mismo cambio, retoma el ciclo en curso.
-
-### Revisión local y evidencia del PR
-
-El Reviewer entrega primero el resultado local por criterio. Si solo falta
-la CI del PR, registra «pendiente de CI» en `REVIEWING`, sin emitir todavía
-veredicto. Solicita el borrador del apartado 5. Si hay incumplimientos,
-emite `REJECTED`. Si falta otra comprobación indispensable, emite `BLOCKED`.
-Una CI fallida exige investigar y corregir o resolver el bloqueo antes de
-continuar. Reanudar para contrastar CI del mismo cambio conserva el ciclo.
-
-| Veredicto | Qué hace el Planner |
+| Resultado | Actuación del Planner |
 | --- | --- |
-| `APPROVED` | Presenta el cambio, el veredicto y la evidencia por criterio. Pide aprobación humana explícita sobre la implementación revisada. |
-| `REJECTED` | Comunica los incumplimientos. Si la corrección cabe en el alcance aprobado, la delega y solicita una nueva revisión independiente. |
-| `BLOCKED` | Registra la causa, la evidencia disponible, lo que falta y quién puede resolverlo. Espera la resolución antes de repetir una delegación que dependa de ella. |
+| Local favorable, solo falta CI | Mantén `REVIEWING` y solicita la autorización del borrador en ese turno. |
+| `APPROVED` | Presenta los criterios y la CI del HEAD revisado. Solicita aprobación humana final de ese SHA. |
+| `REJECTED` | Explica el incumplimiento. Delega la corrección autorizada y pide revisión independiente del nuevo cambio. |
+| `BLOCKED` | Recupera la evidencia si está en tu mano. Si persiste el impedimento, registra la causa, el último paso válido y cómo reanudarlo. |
 
-Cada ejecución autorizada admite hasta **tres ciclos de implementación y revisión**, incluido el primero. Al alcanzar el límite se documenta lo pendiente y se solicita intervención humana. Reanudar una revisión por un problema de cuota, disponibilidad del modelo o interrupción de sesión conserva el ciclo en curso si el cambio sigue siendo el mismo.
-
-Al reanudar, el Planner comprueba la revisión aprobada, el código actual y las evidencias registradas. Continúa desde el último paso válido. Si la implementación sigue vigente y falta la revisión, retoma la revisión. Si cambia el código o la especificación, identifica qué comprobaciones y aprobaciones deben renovarse. Espera los resultados efectivos del Developer y del Reviewer y comprueba su procedencia antes de atribuirlos.
+Cada ejecución admite **tres ciclos de implementación y revisión**, incluido
+el primero. Solo una nueva corrección consume otro ciclo. Reanudar por cuota,
+interrupción, recuperación de evidencia o CI conserva el actual. Al llegar
+al límite con incumplimientos pendientes solicita intervención humana.
 
 ## 4. Estados de la tarea
 
-El Planner registra las transiciones en la ficha con su evidencia. Las aprobaciones humanas corresponden a las personas indicadas y GitHub aporta la evidencia del PR y de la integración.
+Registra el seguimiento en la ficha fuera de las pruebas. Tras publicar,
+conserva las transiciones en la conversación y prepara el resumen para el
+PR y el cierre. No alteres el HEAD para documentar su propio veredicto.
 
 | Estado | Cuándo se registra |
 | --- | --- |
@@ -252,23 +236,27 @@ Registra por separado la aprobación explícita del usuario sobre la especificac
 2. Con esa autorización, usa «Permitir una vez» por operación, sin `--auto`.
    Usa `stage <archivo> …` y revisa el contenido completo del índice con
    `python -I -B .opencode/planner_git.py index-diff`. Contrasta el
-   diff con lo revisado, incluida la ficha. Si coincide, usa `commit <mensaje>`,
-   verifica el SHA y usa `publish`. Usa `pr-create` solo si falta el borrador.
-   No actualices un PR listo para integrar sin que la persona lo devuelva
-   antes a borrador. Toda nueva publicación necesita autorización específica.
-3. Identifica el PR y la ejecución con `pr-integration` y `pr-checks`.
-   Solicita permiso para `verify-ci <rama> <PR> <ejecución> <HEAD revisado>`.
-   Usa la rama y el SHA completo ya revisados. El auxiliar contrasta el PR,
-   el workflow y los enlaces actuales de Pytest y Ruff. Conserva el JSON y
-   el intento. Distingue el SHA de la ejecución del posible commit temporal
-   de integración. Solo registra el SHA realmente probado si existe evidencia.
-   Con `REVIEWING` espera. Con `FAILED` investiga y ante datos incompatibles
-   o insuficientes bloquea el avance. Solo `PASSED` permite al Reviewer emitir
-   su veredicto si también se cumplen los criterios. Reutiliza evidencia
-   únicamente tras comprobar su vigencia.
+   diff con lo revisado, incluida la ficha y las altas y bajas. Tras `commit <mensaje>`,
+   verifica el SHA, la limpieza, `scope` e `identity`. El primer commit que
+   registra exactamente el diff revisado conserva su revisión local si
+   `review_sha256` coincide y solo se añadió el seguimiento autorizado.
+   Si hay diferencias, resuélvelas antes de publicar. Usa `publish` y,
+   si falta el borrador, `pr-create`. Nunca actualices un PR listo sin que
+   la persona lo devuelva a borrador. Cada publicación requiere autorización.
+3. Identifica el PR con `pr-integration` y la ejecución con `pr-checks` o
+   `run-list`. Sin trabajos visibles todavía, mantén `REVIEWING`. Solicita
+   permiso para `verify-ci <rama> <PR> <ejecución> <HEAD revisado>`.
+   `REVIEWING` (8) es espera. Vuelve a consultar con permiso cuando haya
+   novedades, sin repetir publicaciones ni iniciar otro ciclo. Con `FAILED`
+   investiga. Ante una base distinta, busca la ejecución vigente. No aceptes
+   datos incompatibles o incompletos. Conserva el JSON de `PASSED` con PR,
+   rama, base, HEAD, ejecución, intento y trabajos. Distingue el SHA de
+   Actions del checkout temporal de integración. Entrega al Reviewer el
+   informe y la correspondencia del diff para cerrar los criterios de CI.
+   Si el contenido coincide, conserva las pruebas locales sin repetirlas.
 4. Solo con `APPROVED` y CI satisfactoria solicita la aprobación humana
    final para ese SHA. Conserva las referencias posteriores a la publicación
-   en el PR o la sesión y trasládalas a la ficha con `/close`, sin alterar
+   en un resumen para el PR y trasládalas a la ficha con `/close`, sin alterar
    el HEAD para documentar su propia aprobación. Si cambia el HEAD, vuelve
    a `REVIEWING`, renueva la evidencia, el veredicto y la aprobación final.
    Si cambia la especificación, vuelve antes al apartado 1.
@@ -276,7 +264,8 @@ Registra por separado la aprobación explícita del usuario sobre la especificac
 ### Integración humana
 
 `pr-create` abre un borrador con el issue y un enlace a la ficha fijado al
-commit. El Planner incluye el SHA original de especificación y prepara los apartados de
+commit. En una rama ordinaria también incluye el SHA de especificación.
+El Planner prepara los apartados de
 [la plantilla del PR](../.github/pull_request_template.md) a partir de las
 evidencias. La persona autorizada completa el borrador en GitHub y lo marca
 listo cuando corresponda. Esa persona integra el PR cuando se cumplan estas
@@ -297,7 +286,11 @@ Vincula al HEAD `headRefOid` del PR la evidencia de los criterios, las dos
 aprobaciones, la autorización del borrador, el `APPROVED` del Reviewer y las ejecuciones satisfactorias
 de Pytest y Ruff. Repite `verify-ci` con la rama y el HEAD originales o
 contrasta la evidencia conservada de ese mismo PR y su ejecución cuando
-GitHub ya no exponga el commit temporal. Contrasta el contenido integrado con la base aprobada,
+GitHub ya no exponga el commit temporal o la asociación de la rama eliminada.
+Recupera el JSON de `verify-ci` del cuerpo del PR mediante `pr-view` si hace
+falta. Contrástalo con la identidad del PR y los enlaces y resultados de los
+trabajos en GitHub. Un texto sin corroborar no acredita la CI.
+Contrasta el contenido integrado con la base aprobada,
 usando el SHA integrado de la consulta. Si GitHub integró mediante *squash*
 o *rebase*, contrasta el contenido pertinente aunque cambien los hashes.
 Conserva en el PR y el seguimiento el SHA inicial y la referencia de aprobación.
@@ -331,7 +324,7 @@ cerrar un PR abierto sin integrarlo cuando una persona lo autorice.
 `/status` y `/audit` respetan el control inicial de solo lectura del Planner.
 Después pueden usar `scope` en la rama ordinaria activa, las consultas
 Git fijas y `issue-list`, `issue-view`,
-`pr-list`, `pr-view`, `pr-checks`, `run-list` y `run-view`. `/audit` puede
+`pr-list`, `pr-view`, `pr-integration`, `pr-checks`, `run-list` y `run-view`. `/audit` puede
 solicitar permiso puntual para `diff` con dos hashes completos y `verify-ci`. Cuando una
 referencia remota sea inaccesible, indícalo en el informe. El carácter de
 solo lectura de ambos comandos se establece en sus instrucciones del Planner.
