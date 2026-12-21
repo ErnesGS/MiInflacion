@@ -50,7 +50,7 @@ integración humana → cierre.**
 
 Los integrantes eligen tareas del backlog de GitHub Issues y comunican el inicio en el issue. La asignación es opcional, puede actualizarse y una tarea puede contar con varios colaboradores.
 
-- El **Planner** vincula el issue, la rama y `tasks/TASK-<issue>.md`. Prepara el alcance, comprueba el trabajo previo, registra las aprobaciones y delega. Entre los agentes, centraliza las operaciones de Git y GitHub que modifican estado. Usa `planner_git.py` para preparar la rama, el índice, los commits y los PR con autorización puntual. Edita las fichas mediante las herramientas de OpenCode.
+- El **Planner** vincula el issue, la rama y `tasks/TASK-<issue>.md`. Prepara el alcance, comprueba el trabajo previo, registra las aprobaciones y delega. Entre los agentes, centraliza las operaciones de Git y GitHub que modifican estado. Usa `planner_git.py` para crear issues, añadir comentarios y preparar la rama, el índice, los commits y los PR. Cada publicación requiere aprobación explícita del destino y del contenido, además del permiso puntual. Edita las fichas mediante las herramientas de OpenCode.
 - El **Developer** implementa como subagente dentro de las rutas aprobadas de la ficha. Solicita permiso puntual para las ediciones y las comprobaciones habilitadas. Entrega el diff, los archivos nuevos y la evidencia al Planner. La ficha y las operaciones de escritura de Git quedan a cargo del Planner.
 - El **Reviewer** verifica el diff, el alcance y las evidencias como subagente. Ejecuta las comprobaciones independientes autorizadas en una copia desechable del cambio. Registra el resultado por criterio y un veredicto `APPROVED`, `REJECTED` o `BLOCKED`.
 

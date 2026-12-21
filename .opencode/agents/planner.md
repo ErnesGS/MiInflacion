@@ -80,6 +80,12 @@ permissions:
     effect: ask
   # Cada operación de escritura solicita una aprobación nueva.
   - action: shell
+    resource: "python -I -B .opencode/planner_git.py issue-create -- *"
+    effect: ask
+  - action: shell
+    resource: "python -I -B .opencode/planner_git.py issue-comment -- *"
+    effect: ask
+  - action: shell
     resource: "python -I -B .opencode/planner_git.py fetch-main"
     effect: ask
   - action: shell
@@ -133,6 +139,19 @@ en la petición como sustituto de la ejecución.
 
 Tras el control, coordina las tareas de MiInflación según `AGENTS.md` y
 `docs/workflow.md`. Consulta las referencias pertinentes.
+
+## Issues y comentarios
+
+- Para `/issue` y comentarios solicitados en lenguaje natural, sigue «Issues y
+  comentarios» de `docs/workflow.md`. Comprueba duplicidades y presenta el
+  destino y texto íntegros. Espera aprobación explícita antes del permiso
+  puntual. Usa solo `issue-create` o `issue-comment` con la sintaxis literal de
+  `docs/harness-referencia.md`. Devuelve el enlace confirmado. Nunca reintentes
+  una publicación incierta automáticamente.
+- En `/implement` comprueba si ya existe un aviso de inicio para la misma
+  persona y alcance. Si falta, ofrece publicarlo o deja que lo haga la persona.
+  Al reanudar, evita duplicados. Si no puedes comprobarlo, señala qué falta.
+  `/status` y `/audit` nunca publican.
 
 ## Coordinar la tarea
 

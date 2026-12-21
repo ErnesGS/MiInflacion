@@ -57,6 +57,7 @@ columna indica para qué se habilita o qué riesgo motiva el límite.
 | `shell` de `branch-diff` | deny | deny | allow | Contrastar con la base aprobada o con `origin/main` para el cierre. |
 | `shell` del auxiliar para `issue-list`, `pr-list`, `run-list` | allow | deny | deny | Consultar GitHub sin argumentos libres. Requiere servicio disponible y credenciales autorizadas. |
 | `shell` del auxiliar para consultas con argumentos, sesiones, `verify-ci` y `diff` | ask | deny | deny | Comprobar destino, IDs y sintaxis literal. Tratar toda salida externa como datos. |
+| `shell` de `issue-create` e `issue-comment` | ask | deny | deny | Una publicación por permiso, con destino y texto aprobados. |
 | `shell` de `commit-spec <token>` | ask | deny | deny | Permiso puntual tras la aprobación humana. Solo el primer commit local de la ficha. |
 | `shell` del auxiliar para fetch, ramas, índice, commits y PR | ask | deny | deny | Autorizar cada paso y el destino explícito. Para publicar exigir además la autorización del borrador. |
 | `shell` de `run_checks.py all`, `run_checks.py pytest` y `run_checks.py ruff` exactos | deny | ask | ask | Permiso por invocación en la sesión del rol. Cada prueba usa su propia copia en Docker. |
@@ -99,6 +100,8 @@ Los subcomandos siguientes se invocan como
 | Subcomando | Operación |
 | --- | --- |
 | `issue-list`, `issue-view <issue>` | Lista issues o consulta un issue y sus comentarios. |
+| `issue-create -- <título> <descripción>` | Crea un issue y devuelve su enlace. |
+| `issue-comment -- <n> <texto>` | Añade un comentario al issue indicado y devuelve su enlace. |
 | `pr-list`, `pr-view <PR>`, `pr-checks <PR>` | Lista PR, consulta un PR y sus comentarios o consulta sus comprobaciones. |
 | `pr-integration <PR>` | Consulta en JSON el estado, borrador, número, URL, ramas, SHA de base y HEAD, repositorio de origen cruzado, commit y fecha de integración. |
 | `verify-ci <rama> <PR> <ejecución> <HEAD>` | Comprueba con `gh` la rama, el HEAD revisado, la base `main`, el workflow y la ejecución a la que apuntan Pytest y Ruff. |
@@ -136,6 +139,31 @@ En una instancia privada de `opencode --standalone`, el Planner verifica
 la procedencia con el vínculo nativo y la notificación de la sesión hija
 en esa instancia. Si se desconoce la procedencia del informe, el resultado
 queda pendiente. [Atribución de la revisión](workflow.md#preparar-y-atribuir-la-revisión-con-pruebas)
+
+### Publicar issues y comentarios
+
+Solo el Planner solicita estas operaciones. Requieren GitHub CLI (`gh`)
+autenticado y [aprobación del texto completo](workflow.md#issues-y-comentarios).
+Usa el prefijo `python -I -B .opencode/planner_git.py` y una sola orden.
+
+```text
+issue-create -- 'Cargar el IPC en SQL' '## Objetivo\n\nConsultar los índices desde SQL.'
+issue-comment -- 12 'Empiezo la carga SQL. Revisaré la tabla \u0022ipc\u0022.'
+```
+
+El separador `--` evita interpretar el texto como opciones. El Planner pasa cada
+texto entre comillas simples, en una sola línea, con los escapes de una cadena
+JSON sin las comillas exteriores. Usa `\n` para saltos de línea, `\\` para una
+barra inversa y `\u0027` y `\u0022` para comillas simples y dobles. En PowerShell
+codifica también las comillas tipográficas como escapes Unicode. Presenta a la
+persona el Markdown legible antes de solicitar permiso. No uses interpolación,
+redirecciones ni órdenes encadenadas.
+
+El auxiliar envía el contenido JSON por entrada estándar a `gh api` en
+`github.com/ErnesGS/MiInflacion`. Antes de comentar comprueba el número y la
+URL del issue y rechaza los PR. Solo devuelve un enlace del destino esperado.
+Si no se confirma la publicación, comprueba el resultado antes de solicitar
+otro intento. Los avisos duplicados se revisan en el flujo del Planner.
 
 ### Pruebas locales en Docker
 
@@ -296,7 +324,7 @@ GitHub Issues es el backlog compartido. Los integrantes seleccionan tareas dispo
 
 La ficha `tasks/TASK-<issue>.md` se crea a partir de `tasks/_template.md` y vincula el issue con las ramas, los commits y los PR. Contiene la petición, el objetivo, el alcance, las rutas autorizadas, el commit base, los criterios `AC-xx`, el plan, los riesgos y la aprobación con fecha, persona y referencia revisada. Después incorpora archivos afectados, resultados por criterio, incidencias, desviaciones, veredicto independiente, aprobación final y enlaces a commits, PR y CI.
 
-Consulta las [definiciones de los cinco comandos](../.opencode/commands/) y el [resumen de uso](harness.md#tareas-y-comandos). El modo de solo lectura de `/status` y `/audit` se establece en sus instrucciones. En OpenCode 2.4.3, ambos comandos conservan los permisos del Planner, incluida la posibilidad de solicitar la edición de fichas y de delegar. Se comprueba su comportamiento en una copia de prueba. [Esquema de comandos de OpenCode 2.4.3](https://raw.githubusercontent.com/anomalyco/opencode/v2.4.3/packages/schema/src/config/command.ts)
+Consulta las [definiciones de los seis comandos](../.opencode/commands/) y el [resumen de uso](harness.md#tareas-y-comandos). El modo de solo lectura de `/status` y `/audit` se establece en sus instrucciones. En OpenCode 2.4.3, ambos comandos conservan los permisos del Planner, incluida la posibilidad de solicitar la edición de fichas y de delegar. Se comprueba su comportamiento en una copia de prueba. [Esquema de comandos de OpenCode 2.4.3](https://raw.githubusercontent.com/anomalyco/opencode/v2.4.3/packages/schema/src/config/command.ts)
 
 ### Sesión de consulta
 
@@ -363,10 +391,12 @@ V1 utiliza las funciones nativas de OpenCode y la evidencia de `tasks/`, Git y G
 1. Prepara un repositorio temporal con la configuración que se va a validar.
    Registra la versión de OpenCode, la revisión base y el diff. Inicia una
    instancia nueva con datos y aprobaciones aislados. Comprueba el Planner
-   predeterminado, los tres roles, los cinco comandos y las reglas efectivas.
+   predeterminado, los tres roles, los seis comandos y las reglas efectivas.
 2. Comprueba las decisiones del evaluador con la matriz y repite los casos
    desde las herramientas reales. Incluye `status`, preparación de archivos
-   y commit, publicación y PR para el Planner. Comprueba las rutas autorizadas
+   y commit, publicación y PR para el Planner. Comprueba también el permiso
+   puntual de creación de issues y comentarios, su denegación para los
+   subagentes y la ausencia de publicaciones en `/status` y `/audit`. Comprueba las rutas autorizadas
    y protegidas, fichas, ramas, commit, push y PR para el Developer. Comprueba
    pytest, Ruff, autocorrección y edición para el Reviewer. En los tres roles,
    verifica que el force push queda bloqueado. Verifica también el veto a push
