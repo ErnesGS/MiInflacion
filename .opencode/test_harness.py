@@ -51,6 +51,78 @@ class VersionsTest(unittest.TestCase):
         self.assertIn("-r requirements.txt", ci)
 
 
+class IssueTest(unittest.TestCase):
+    """Prueba el CLI completo hasta la frontera con gh, sin conexión ni escrituras Git."""
+
+    api = ("gh", "api", "--hostname", "github.com")
+    endpoint = "repos/ErnesGS/MiInflacion/issues"
+    link = "https://github.com/ErnesGS/MiInflacion/issues/12"
+    target = json.dumps({"number": 12, "html_url": link})
+
+    def setUp(self):
+        self.run = self.enterContext(patch.object(planner, "run"))
+        self.enterContext(patch.object(planner, "git", side_effect=AssertionError))
+
+    def invoke(self, command, *args):
+        with (patch.object(sys, "argv", ["planner_git.py", command, "--", *args]),
+              redirect_stdout(io.StringIO()) as output):
+            planner.execute(planner.parse_arguments())
+        return output.getvalue().strip()
+
+    def test_create(self):
+        self.run.return_value = self.target
+        body = r"## Objetivo\n\n- `IPC` y \u0022SQL\u0022\n- L\u0027índex, $x & C:\\datos"
+        self.assertEqual(self.invoke("issue-create", "Inflación", body), self.link)
+        payload = {"body": "## Objetivo\n\n- `IPC` y \"SQL\"\n- L'índex, $x & C:\\datos", "title": "Inflación"}
+        self.run.assert_called_once_with(*self.api, "--method", "POST", self.endpoint, "--input", "-",
+                                         input_text=json.dumps(payload), capture=True)
+
+    def test_comment(self):
+        link = self.link + "#issuecomment-34"
+        self.run.side_effect = [self.target, json.dumps({"html_url": link})]
+        body = "--repo otro/proyecto; $(texto)"
+        self.assertEqual(self.invoke("issue-comment", "12", body), link)
+        self.assertEqual(self.run.call_count, 2)
+        self.assertEqual(self.run.call_args_list[0].args, (*self.api, self.endpoint + "/12"))
+        self.run.assert_called_with(*self.api, "--method", "POST", self.endpoint + "/12/comments",
+                                    "--input", "-", input_text=json.dumps({"body": body}), capture=True)
+
+    def test_invalid_input(self):
+        for command, args in [
+            ("issue-create", (" ", "texto")), ("issue-create", ("Título", r"\n ")),
+            ("issue-create", (r"Dos\nlíneas", "texto")), ("issue-comment", ("12", "")),
+            ("issue-comment", ("12", r"\u0000")), ("issue-create", ("Título", r"\q")),
+            *(("issue-comment", (number, "texto")) for number in ("0", "-1", "1/2", "12 --web")),
+        ]:
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                self.invoke(command, *args)
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.invoke("issue-create", "Título", "texto", "--repo", "otro/proyecto")
+        self.run.assert_not_called()
+
+    def test_comment_requires_issue(self):
+        for change in ({"pull_request": {}}, {"number": 3}, {"html_url": self.link + "3"}, {"html_url": None}):
+            self.run.reset_mock()
+            self.run.return_value = json.dumps(json.loads(self.target) | change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.invoke("issue-comment", "12", "Inicio")
+            self.run.assert_called_once_with(*self.api, self.endpoint + "/12", capture=True)
+
+    def test_uncertain_publication(self):
+        for reply in ("", "{}", json.dumps({"html_url": "https://example.invalid/12"}),
+                      subprocess.CalledProcessError(1, "gh")):
+            self.run.reset_mock()
+            self.run.side_effect = [reply]
+            with self.subTest(reply=reply), self.assertRaisesRegex(ValueError, "sin confirmar"):
+                self.invoke("issue-create", "Título", "Descripción")
+            self.run.assert_called_once()
+        self.run.reset_mock()
+        self.run.side_effect = [self.target, self.target]
+        with self.assertRaisesRegex(ValueError, "sin confirmar"):
+            self.invoke("issue-comment", "12", "Inicio")
+        self.assertEqual(self.run.call_count, 2)
+
+
 class PlannerTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()

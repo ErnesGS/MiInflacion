@@ -13,6 +13,26 @@ editar o delegar. Tras cambiar de rama o de árbol repite el control antes de
 continuar. Si falla o falta evidencia, comunica `BLOCKED` solo en el chat y
 espera a que se resuelva la causa. El Planner repite el control al reanudar.
 
+## Issues y comentarios
+
+Con `/issue <objetivo>`, el Planner consulta el contexto y los issues abiertos
+visibles con `issue-list` antes de proponer un alta. Revisa posibles coincidencias
+con `issue-view`. Si encuentra una, presenta el enlace y espera una decisión.
+Si la consulta falla o la lista es parcial, indica el límite. Crear el issue
+no aprueba la especificación ni inicia `/task`.
+
+Para añadir un comentario de inicio o seguimiento, indica el número y el mensaje
+al Planner en lenguaje natural. El Planner consulta `issue-view <n>`, confirma
+el destino y comprueba los avisos existentes. Solo añade comentarios nuevos.
+
+Para cada publicación, muestra `ErnesGS/MiInflacion`, la operación, el número
+si corresponde y el contenido íntegro, incluido el título en las altas.
+Espera la aprobación explícita de esa versión y solicita «Permitir una vez»
+para [la orden exacta](harness-referencia.md#publicar-issues-y-comentarios).
+Si cambia el contenido o el destino, repite la aprobación. Ante una denegación,
+detente. Devuelve el número y el enlace confirmado. Si el resultado es incierto,
+consulta GitHub antes de proponer otro intento. Nunca repitas automáticamente.
+
 ## 1. Preparar y aprobar la tarea
 
 Con `/task <issue>`, el Planner identifica el issue y comprueba la rama, el estado de Git y el commit base. Prepara la ficha a partir de `tasks/_template.md` con el objetivo, el alcance, las rutas autorizadas y las especificaciones y pruebas protegidas. Si se conocen colaboradores, los registra para facilitar la coordinación.
@@ -82,7 +102,12 @@ Una corrección dentro de la misma especificación mantiene su rama y su registr
 
 ## 2. Implementar y comprobar
 
-Antes de empezar, el integrante comunica en el issue de GitHub que inicia el trabajo e indica la parte que va a abordar. Si colaboran varias personas, pueden coordinarse en el mismo issue y actualizar el aviso a medida que cambie el trabajo.
+Antes de empezar, cada integrante comunica en el issue qué parte va a abordar.
+En `/implement`, también al reanudar, el Planner comprueba si existe un aviso
+de la misma persona para ese alcance. Si existe, continúa sin repetirlo.
+Si falta, ofrece [publicarlo con autorización](#issues-y-comentarios) o deja
+que la persona lo haga manualmente. Si no puede comprobar los comentarios,
+indica la verificación pendiente y evita publicar a ciegas.
 
 Antes de delegar o reanudar, el Planner consulta la ficha, el estado local de Git, los avisos del issue y las ramas o PR disponibles. Comprueba si hay trabajo previo o simultáneo que se solape con el alcance previsto. Si detecta un solapamiento, señala la parte afectada para coordinarla. Si alguna fuente no está disponible, indica qué pudo verificar.
 

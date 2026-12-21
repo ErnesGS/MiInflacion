@@ -19,7 +19,7 @@ MAIN_REF = "refs/remotes/origin/main"
 WORK_BRANCH = re.compile(r"issue-([1-9][0-9]*)-([a-z0-9]+(?:-[a-z0-9]+)*)")
 
 
-def run(program, *arguments, capture=False, env=None):  # Conserva los argumentos como unidades.
+def run(program, *arguments, capture=False, env=None, input_text=None):
     """Ejecuta argumentos separados desde la raíz con un binario del entorno."""
     # En Windows, los lanzadores .cmd pueden reinterpretar los argumentos.
     binary = f"{program}.exe" if os.name == "nt" and program in {"git", "gh"} else program
@@ -30,6 +30,7 @@ def run(program, *arguments, capture=False, env=None):  # Conserva los argumento
         [executable, *arguments],
         cwd=ROOT,
         env=env,
+        input=input_text,
         check=True,
         text=True,
         encoding="utf-8",
@@ -62,6 +63,47 @@ def validated(pattern, value, description):  # Rechaza coincidencias parciales.
     if not re.fullmatch(pattern, value):
         raise ValueError(f"{description} no válido.")
     return value
+
+
+def issue_text(value, *, title=False):
+    """Decodifica el interior de una cadena JSON recibida como un solo argumento."""
+    text = json.loads(f'"{value}"')
+    if not isinstance(text, str) or not text.strip() or "\0" in text:
+        raise ValueError("Se necesita texto no vacío y sin caracteres nulos.")
+    if title and text.splitlines() != [text]:
+        raise ValueError("El título debe ocupar una sola línea.")
+    return text
+
+
+def publish_issue(args):
+    """Crea un issue o añade un comentario. Nunca reintenta una escritura incierta."""
+    # gh api no admite --repo. Solo se construyen rutas fijas del repositorio.
+    api = ("gh", "api", "--hostname", "github.com")
+    endpoint = f"repos/{REPOSITORY.split('/', 1)[1]}/issues"
+    url = f"https://{REPOSITORY}/issues/"
+    payload = {"body": issue_text(args.body)}
+    if args.command == "issue-create":
+        payload["title"] = issue_text(args.title, title=True)
+        expected = re.escape(url) + r"[1-9][0-9]*"
+    else:
+        number = validated(r"[1-9][0-9]*", args.number, "Número de issue")
+        endpoint += f"/{number}"
+        # La API de issues también devuelve PR. Verifica identidad y destino antes del POST.
+        target = json.loads(run(*api, endpoint, capture=True))
+        if (not isinstance(target, dict) or "pull_request" in target
+                or target.get("number") != int(number) or target.get("html_url") != url + number):
+            raise ValueError("El destino no es el issue solicitado de MiInflación.")
+        endpoint += "/comments"
+        expected = re.escape(url + number) + r"#issuecomment-[1-9][0-9]*"
+
+    # El Markdown viaja por stdin. Solo se devuelve un enlace del destino esperado.
+    try:
+        result = json.loads(run(*api, "--method", "POST", endpoint, "--input", "-",
+                                input_text=json.dumps(payload), capture=True))
+        link = validated(expected, result["html_url"], "Enlace de publicación")
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        raise ValueError("Publicación sin confirmar. Comprueba GitHub antes de repetirla.") from error
+    print(link)
 
 
 def branch_name(branch):  # Acepta únicamente la convención compartida.
@@ -583,6 +625,7 @@ def parse_arguments():  # Limita las opciones disponibles al invocar el programa
         "diff": ("base", "head"), "session": ("parent", "child", "role"),
         "session-messages": ("parent", "child", "role", "message", "revision", "change"),
         "issue-list": (), "issue-view": ("number",),
+        "issue-create": ("title", "body"), "issue-comment": ("number", "body"),
         "verify-ci": ("branch", "number", "run_id", "head"),
         "pr-list": (), "pr-view": ("number",), "pr-integration": ("number",), "pr-checks": ("number",),
         "run-list": (), "run-view": ("number",), "pr-close": ("number",),
@@ -605,7 +648,10 @@ def execute(args):  # Traduce la petición a una operación concreta.
         "pr-integration": ("pr", "view"), "pr-checks": ("pr", "checks"),
         "run-list": ("run", "list"), "run-view": ("run", "view"),
     }
-    if command in queries:
+    # Tras -- se reciben los textos literales, aunque empiecen por guiones.
+    if command in {"issue-create", "issue-comment"}:
+        publish_issue(args)
+    elif command in queries:
         target = [validated(r"[1-9][0-9]*", args.number, "Número")] if hasattr(args, "number") else []
         options = {
             "issue-view": ["--comments"],

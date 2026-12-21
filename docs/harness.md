@@ -19,12 +19,16 @@ Abrir la interfaz por sí solo no activa el control.
 
 ## Tareas y comandos
 
-Elige un issue de GitHub y comunica allí el inicio del trabajo. La asignación es opcional.
+Elige un issue de GitHub o propón uno con `/issue`. Para comentar, pide al
+Planner, por ejemplo, «Indica en el issue 12 que empiezo la carga SQL».
+En `/implement` te ofrecerá publicar el aviso si falta. También puedes hacerlo
+manualmente. [Revisa y autoriza cada publicación](workflow.md#issues-y-comentarios).
 El Planner comprueba si hay trabajo en curso y vincula la rama con la [ficha](../tasks/_template.md)
 `tasks/TASK-<issue>.md`. El cambio se integra mediante un pull request (PR).
 
 | En OpenCode | Qué hace el Planner |
 | --- | --- |
+| `/issue <objetivo>` | Busca posibles duplicados y propone un issue. Tras tu autorización lo crea y devuelve el enlace. |
 | `/task <issue>` | Prepara la ficha y, tras tu aprobación y permiso puntual, registra la especificación en Git. |
 | `/implement <issue>` | Verifica la aprobación y continúa desde el último paso válido de implementación, revisión o preparación del PR. |
 | `/status` | Resume cambios, tareas, bloqueos y próximo hito. |
@@ -44,7 +48,7 @@ Usa sesiones interactivas sin permisos guardados ni `--auto`.
 
 | Rol | Puede hacer directamente | Requiere «Permitir una vez» |
 | --- | --- | --- |
-| Planner | Consultar el estado y delegar al Reviewer. | Editar la ficha, delegar al Developer, hacer consultas parametrizadas y modificar Git o GitHub. |
+| Planner | Consultar el estado y delegar al Reviewer. | Editar la ficha, delegar al Developer, hacer consultas parametrizadas y modificar Git o GitHub, incluido crear issues y añadir comentarios. |
 | Developer | Leer el cambio y entregar el diff, los archivos nuevos y la evidencia. | Cada edición autorizada por la ficha y el rol. Cada invocación de pruebas. |
 | Reviewer | Revisar en solo lectura y emitir un veredicto independiente. | Cada invocación de pruebas, aunque ya la haya ejecutado el Developer. |
 
