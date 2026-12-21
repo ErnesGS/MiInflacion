@@ -6,6 +6,7 @@ import io
 import json
 import os
 import re
+import runpy
 import shutil
 import stat
 import subprocess
@@ -16,10 +17,15 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = "miinflacion-checks:r1"
+IMAGE = "miinflacion-checks:r2"
 TIMEOUT = 120
+NOTEBOOK = "notebooks/01_eda_ipc.ipynb"
+BASELINE = "baseline/01_eda_ipc.ipynb"
+EXTRA = {NOTEBOOK, ".opencode/notebook_checks.py", "data/raw/ipc_nacional_2026-12-10.csv"}
+PYTEST = ("pytest", "--disable-plugin-autoload", "-p", "no:cacheprovider", "-q", "-o", "pythonpath=.opencode")
 CHECKS = {
-    "pytest": ("pytest", "--disable-plugin-autoload", "-p", "no:cacheprovider", "-q", "tests"),
+    "pytest": (*PYTEST, "tests"),
+    "notebook": (*PYTEST, "-o", "python_files=test_notebook_*.py", "tests"),
     "ruff": ("ruff", "check", "--isolated", "--no-fix", "--no-cache", "tests"),
 }
 VERSIONS = ("3.14.5", "9.2.0", "0.17.6")
@@ -30,6 +36,11 @@ START = """
 import os, platform, sys
 from importlib.metadata import PackageNotFoundError, version
 try:
+    for package, expected in (("numpy", "2.5.4"), ("pandas", "3.1.1"), ("matplotlib", "3.11.2"),
+                              ("matplotlib-inline", "0.2.2")):
+        if version(package) != expected:
+            sys.exit(125)
+    version("ipython")
     actual = (platform.python_version(), version("pytest"), version("ruff"))
 except PackageNotFoundError as error:
     print(error, file=sys.stderr)
@@ -94,7 +105,7 @@ def executable(name):
 def git(*args):
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
     return subprocess.check_output(
-        [executable("git"), "--no-optional-locks", "--no-lazy-fetch", "-c",
+        [executable("git"), "--no-optional-locks", "--no-lazy-fetch", "--no-replace-objects", "-c",
          "core.fsmonitor=false", *args], cwd=ROOT, timeout=30, env=env,
     ).decode("utf-8")
 
@@ -145,18 +156,47 @@ def checked_image(client):
     info, = json.loads(docker(client, "image", "inspect", IMAGE))
     config = info["Config"]
     if (not re.fullmatch(r"sha256:[a-f0-9]{64}", info["Id"])
-            or (config.get("Labels") or {}).get("miinflacion.checks") != "r1"
+            or (config.get("Labels") or {}).get("miinflacion.checks") != "r2"
             or config.get("Volumes") or info["Os"] != "linux"):
         raise ValueError("Reconstruye la imagen local desde el Dockerfile revisado.")
     return info["Id"]
 
 
-def archive(inputs):
+def notebook_reference(branch, head, *, pr_base=None):
+    """Obtiene el blob local de la base aprobada o del ancestro común en mantenimiento."""
+    # Se carga solo el auxiliar protegido. El notebook se trata como bytes en el host.
+    planner = runpy.run_path(str(ROOT / ".opencode/planner_git.py"))
+    match = planner["WORK_BRANCH"].fullmatch(branch)
+    if pr_base is not None:
+        for oid in (head, pr_base):
+            planner["validated"](r"[0-9a-f]{40}|[0-9a-f]{64}", oid, "SHA del PR")
+        base = git("merge-base", pr_base, head).strip()
+        if match and not planner["close_task"](branch):
+            task = f"tasks/TASK-{match[1]}.md"
+            section, _ = planner["protected_sections"](git("show", f"{head}:{task}"))
+            if planner["approved_base"](section) != base or planner["field"](section, "Rama Git") != branch:
+                raise ValueError("La base o rama del PR no coincide con la ficha.")
+    elif match:
+        review = planner["scope"](branch)
+        if review.head != head:
+            raise ValueError("HEAD cambió durante la comprobación.")
+        base = review.base
+    else:
+        base = git("merge-base", planner["MAIN_REF"], head).strip()
+
+    entry = git("ls-tree", base, "--", NOTEBOOK)
+    if not entry.startswith("100644 blob "):
+        raise ValueError("Falta el notebook regular en la base.")
+    data = git("cat-file", "blob", f"{base}:{NOTEBOOK}").encode("utf-8")
+    return {"commit": base, "sha256": hashlib.sha256(data).hexdigest()}, data
+
+
+def archive(inputs, baseline=None):
     """Transfiere archivos regulares con su modo Git, sin los +x que añade Windows."""
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w") as tar:
         for path, (digest, mode) in inputs.items():
-            data = (ROOT / path).read_bytes()
+            data = baseline if path == BASELINE else (ROOT / path).read_bytes()
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f"Cambio durante la copia de {path!r}.")
             item = tarfile.TarInfo(path)
@@ -183,7 +223,7 @@ def verify_volume(client, holder, inputs):
         raise ValueError("El volumen de pruebas difiere del inventario.")
 
 
-def run_container(client, image, inputs, check):
+def run_container(client, image, inputs, check, *, baseline=None):
     """Un contenedor sin arrancar conserva el volumen hasta su verificación final."""
     name = "miinflacion-check-" + uuid.uuid4().hex
     holder = name + "-data"
@@ -196,7 +236,7 @@ def run_container(client, image, inputs, check):
     try:
         # Docker cp crea la copia en el volumen anónimo. No se monta ninguna ruta del host.
         docker(client, "create", "--name", holder, "--volume=/work", *flags, image, "-V")
-        subprocess.run([*client, "cp", "-", f"{holder}:/work"], input=archive(inputs),
+        subprocess.run([*client, "cp", "-", f"{holder}:/work"], input=archive(inputs, baseline),
                        timeout=30, check=True)
         verify_volume(client, holder, inputs)
         args = [
@@ -217,7 +257,7 @@ def run_container(client, image, inputs, check):
 
 
 def run_check(check):
-    """Calcula la identidad completa, pero solo expone las pruebas y Silver."""
+    """Limita la copia de cada prueba a sus entradas y registra la referencia utilizada."""
     temp = Path(tempfile.gettempdir()).resolve()
     if temp.is_relative_to(ROOT):
         raise ValueError("El directorio temporal debe estar fuera del proyecto.")
@@ -225,20 +265,43 @@ def run_check(check):
         client = docker_client(Path(folder) / "docker")
         image = checked_image(client)
         manifest = snapshot()
+        reference = baseline = None
+        has_tests = any(re.fullmatch(r"tests/test_notebook_[^/]*[.]py", path) for path in manifest["files"])
+        if check == "notebook" and not has_tests:
+            raise ValueError("No hay pruebas tests/test_notebook_*.py.")
+        if has_tests and check != "ruff":
+            missing = EXTRA - manifest["files"].keys()
+            if missing:
+                raise ValueError(f"Faltan entradas del notebook: {sorted(missing)}")
+            branch = git("symbolic-ref", "--short", "HEAD").strip()
+            reference, baseline = notebook_reference(branch, manifest["head"])
+            manifest["reference"] = reference
+
         # Cada ejecución conserva su volumen y contenedor propios. Solo un fallo
         # ordinario (1) permite seguir. Un bloqueo o cambio del árbol interrumpe el lote.
         results = {}
-        for name in (CHECKS if check == "all" else (check,)):
+        selected = ("pytest", "ruff") if check == "all" else (check,)
+        for name in selected:
             inputs = {
                 path: (sha, manifest["modes"].get(path, 0o644))
                 for path, sha in manifest["files"].items()
                 if path.startswith("tests/") or
-                (name == "pytest" and path.startswith("data/silver/") and path.endswith(".csv"))
+                (reference and name != "ruff" and path in EXTRA) or
+                (name != "ruff" and path.startswith("data/silver/") and path.endswith(".csv"))
             }
             if not inputs:
                 raise ValueError("No hay archivos para comprobar.")
-            code = run_container(client, image, inputs, name)
-            if snapshot() != manifest:
+            if reference and name != "ruff":
+                inputs[BASELINE] = (reference["sha256"], 0o644)
+                code = run_container(client, image, inputs, name, baseline=baseline)
+            else:
+                code = run_container(client, image, inputs, name)
+            current = snapshot()
+            if reference:
+                if git("symbolic-ref", "--short", "HEAD").strip() != branch:
+                    raise ValueError("Cambió la rama durante las pruebas.")
+                current["reference"], _ = notebook_reference(branch, current["head"])
+            if current != manifest:
                 raise ValueError("Cambió el checkout. Descarta los resultados.")
             results[name] = {"exit": code, "result": "FAILED" if code else "PASSED",
                              "inputs": sorted(inputs)}
@@ -246,6 +309,7 @@ def run_check(check):
     digest = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
     print(json.dumps({
         "check": check, "result": "PASSED" if code == 0 else "FAILED", "exit": code,
+        "reference": reference,
         "head": manifest["head"], "sha256": digest, "image": image,
         "python": VERSIONS[0], "pytest": VERSIONS[1], "ruff": VERSIONS[2],
         **({"checks": results} if check == "all" else {"inputs": results[check]["inputs"]}),

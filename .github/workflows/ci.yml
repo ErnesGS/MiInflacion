@@ -104,8 +104,31 @@ jobs:
               raise SystemExit("El flujo del INE no generó el CSV Silver.")
           '@ | python -
 
+      - name: Preparar referencia de notebook para Pytest
+        shell: python -I {0}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          import os
+          import runpy
+          from pathlib import Path
+
+          if any(Path("tests").glob("test_notebook_*.py")):
+              checks = runpy.run_path(".opencode/run_checks.py")
+              reference, data = checks["notebook_reference"](
+                  os.environ["HEAD_BRANCH"], os.environ["HEAD_SHA"], pr_base=os.environ["BASE_SHA"]
+              )
+              target = Path(checks["BASELINE"])
+              target.parent.mkdir()
+              target.write_bytes(data)
+              print(reference)
+
       - name: Ejecutar pytest
-        run: python -m pytest -q tests
+        env:
+          MPLBACKEND: Agg
+        run: python -m pytest -q -o pythonpath=.opencode tests
 
       - name: Ejecutar las pruebas del harness
         if: ${{ !cancelled() && steps.harness.outputs.changed == 'true' }}
@@ -140,3 +163,4 @@ jobs:
         run: >-
           python -m ruff check --output-format=github
           .opencode/planner_git.py .opencode/run_checks.py .opencode/test_harness.py
+          .opencode/notebook_checks.py

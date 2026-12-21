@@ -89,6 +89,10 @@ El Planner [verifica el origen de ambos informes y las pruebas](workflow.md#prep
 y compara resultados, commit, huella, imagen y versiones. Ante `FAILED`,
 investiga el fallo. Ante `BLOCKED` o evidencia insuficiente, detén el paso afectado.
 
+Con la imagen R2, `all` incluye las pruebas `tests/test_notebook_*.py`.
+Para aislarlas solicita `python -I -B .opencode/run_checks.py notebook`.
+Comprueba el commit y la huella de referencia. [Ejemplo y entradas permitidas](harness-referencia.md#comprobaciones-de-notebooks).
+
 ### Aceptación, revisión y CI
 
 1. **Borrador.** Tras una revisión local favorable, comprueba el diff completo y

@@ -2,8 +2,10 @@
 FROM python:3.14.5-slim
 
 RUN python -I -B -m pip install --no-cache-dir --disable-pip-version-check \
-    --only-binary=:all: pytest==9.2.0 ruff==0.17.6
+    --only-binary=:all: pytest==9.2.0 ruff==0.17.6 \
+    numpy==2.5.4 pandas==3.1.1 matplotlib==3.11.2 matplotlib-inline==0.2.2 ipython
 
+ENV MPLBACKEND=Agg MPLCONFIGDIR=/tmp/matplotlib HOME=/tmp
 WORKDIR /work
 USER 65534:65534
-LABEL miinflacion.checks="r1"
+LABEL miinflacion.checks="r2"

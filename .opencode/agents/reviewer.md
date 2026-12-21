@@ -23,6 +23,9 @@ permissions:
     resource: "python -I -B .opencode/run_checks.py pytest"
     effect: ask
   - action: shell
+    resource: "python -I -B .opencode/run_checks.py notebook"
+    effect: ask
+  - action: shell
     resource: "python -I -B .opencode/run_checks.py ruff"
     effect: ask
 ---
@@ -58,6 +61,11 @@ Revisa en solo lectura el cambio que te indique el Planner. Sigue
   resultados según el apartado 3 de `docs/workflow.md`. Si al concluir falta
   evidencia obligatoria o los cambios difieren, indica `BLOCKED`.
   El auxiliar verifica la copia del contenedor sin darte permisos de edición.
+
+Para pruebas de notebooks sigue `docs/harness-referencia.md`. `all` ya las
+incluye. Para aislarlas solicita `python -I -B .opencode/run_checks.py notebook`.
+Comprueba el commit y la huella de `reference` frente a la base aprobada.
+No ejecutes celdas en el host ni cambies las entradas protegidas.
 
 ## Informe al Planner
 
