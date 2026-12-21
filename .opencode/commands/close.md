@@ -10,10 +10,11 @@ Comprueba el cierre de la tarea del issue indicado en `$ARGUMENTS` según
    Comprueba por criterio las dos aprobaciones, el permiso de publicación,
    el `APPROVED` y la CI del mismo cambio según `docs/workflow.md`, apartado 5.
 2. Usa `pr-integration` para confirmar `MERGED` hacia `main`, `headRefOid`,
-   `mergeCommit.oid` y `mergedAt`. Verifica la CI original y compara la base
-   aprobada con el commit integrado mediante `diff`. Si falta un commit,
-   pide autorización explícita para `fetch-main` antes de repetir. Si falta
-   evidencia, conserva la tarea pendiente.
+   `mergeCommit.oid` y `mergedAt`. Verifica la CI original o contrasta el resultado
+   conservado según el apartado 5 si GitHub ya no expone la asociación.
+   Compara la base aprobada con el commit integrado mediante `diff`.
+   Si falta un commit, pide autorización explícita para `fetch-main`
+   antes de repetir. Si falta evidencia, conserva la tarea pendiente.
 3. Con autorización, prepara o retoma `issue-<n>-cierre` desde `origin/main`
    actualizado. Conserva las secciones 1 y 2, también en fichas históricas.
    Registra el commit de especificación original si existe, incluso tras

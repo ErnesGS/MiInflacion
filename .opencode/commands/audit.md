@@ -12,10 +12,10 @@ informa del límite sin cambiar permisos ni pedir una operación de escritura.
 1. Acepta un único número de issue positivo. Localiza `tasks/TASK-<issue>.md`
    e identifica la revisión aprobada, el commit base, las rutas autorizadas,
    los criterios y las pruebas protegidas. En la rama ordinaria activa contrasta
-   `spec_commit` de `scope` con el primer commit y la aprobación original.
+   `spec_commit` de `scope` con el primer commit y la aprobación documentada.
    Para una integración o ficha histórica sigue las referencias del PR y cierre.
    Si no puedes verificar la procedencia, declara pendiente esa evidencia.
-2. Contrasta la ficha con las consultas permitidas de Git, PR y CI. Usa
+2. Contrasta la ficha con Git, `pr-integration` y la CI. Usa
    `verify-ci` con permiso puntual para comprobar la ejecución. Si debes
    comparar dos commits, usa `diff <base> <revisado>` con sus hashes completos
    y autorización puntual, según `docs/workflow.md`. Distingue las

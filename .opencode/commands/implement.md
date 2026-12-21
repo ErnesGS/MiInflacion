@@ -6,22 +6,12 @@ agent: planner
 Continúa la tarea del issue indicado en `$ARGUMENTS` según `AGENTS.md`,
 `docs/workflow.md` y las instrucciones del Planner.
 
-1. Acepta un único número positivo. Contrasta `tasks/TASK-<issue>.md`,
-   la revisión aprobada, sus referencias, la base y el estado de Git.
-   Exige `spec_commit` en `scope` y su correspondencia con la aprobación
-   original. Si falta, vuelve a `/task` sin delegar ni preparar archivos.
-   Comprueba solapamientos y recupera el último paso válido. Si falta
-   aprobación o cambia el alcance, detente antes de delegar.
-2. Aplica los apartados 2 y 3. Solicita «Permitir una vez» para cada
-   delegación al Developer. Al terminar el Developer, delega automáticamente
-   la revisión del cambio identificado, incluso con el informe pendiente.
-   Si ya se inició, retómala. Cada rol solicita sus pruebas en su sesión.
-   Verifica procedencia, identidad del cambio, imagen e integridad antes
-   de dar por válidos los resultados.
-3. Si solo falta CI, mantén `REVIEWING`. Exige autorización explícita para
-   publicar el borrador y permisos puntuales según el apartado 5. Entrega
-   `verify-ci` al Reviewer para contrastar ese mismo cambio.
-4. Con `APPROVED` y CI satisfactoria, solicita aprobación final del HEAD.
-   No modifiques ese commit para registrar la aprobación. Ante `REJECTED`
-   vuelve al paso 2 dentro del límite de ciclos. Ante `BLOCKED` registra la
-   causa y espera su resolución. Solo la persona autorizada integra el PR.
+1. Acepta un único número positivo. Comprueba ficha, aprobación, rama,
+   `scope`, cambios previos y avisos. Recupera el último paso válido según
+   los apartados 1 y 2. Si falta el registro, vuelve a `/task`.
+2. Sigue el apartado 3. Delega al Developer con permiso puntual solo si
+   hace falta. Al terminar, inicia la revisión independiente automáticamente.
+   Usa las entregas directas y recupera solo la evidencia pendiente.
+3. Si la revisión local es favorable y falta la CI, pide autorización
+   específica para el borrador. Sigue el apartado 5 hasta el veredicto del
+   Reviewer y la aprobación humana final del SHA. La integración es humana.

@@ -447,6 +447,21 @@ class PlannerTest(unittest.TestCase):
         self.assertEqual(verify({"state": "MERGED", "isDraft": False}), "PASSED")
         self.assertEqual(verify(execution={"head_sha": merge}), "PASSED")
         self.assertEqual(verify(execution={"status": "in_progress"}), "REVIEWING")
+        for status, jobs in (("queued", []), ("in_progress", checks[:1])):
+            self.assertEqual(verify({"statusCheckRollup": jobs}, {"status": status}), "REVIEWING")
+        waiting = checks[0] | {"detailsUrl": None, "status": "QUEUED"}
+        self.assertEqual(verify({"statusCheckRollup": [waiting]}, {"status": "queued"}), "REVIEWING")
+        with self.assertRaises(ValueError):
+            verify({"statusCheckRollup": [checks[0] | {"detailsUrl": "old"}]}, {"status": "queued"})
+        for base in (BASE, HEAD):
+            execution = {"pull_requests": [linked | {"base": {"ref": "main", "sha": base}}]}
+            if base == BASE:
+                self.assertEqual(verify(execution=execution), "PASSED")
+            else:
+                with self.assertRaisesRegex(ValueError, "base"):
+                    verify(execution=execution)
+        with self.assertRaisesRegex(ValueError, "desconocido"):
+            verify(execution={"status": "unknown"})
         self.assertEqual(verify({"statusCheckRollup": [checks[0] | {"status": "QUEUED"}, checks[1]]}),
                          "REVIEWING")
         self.assertEqual(verify(execution={"conclusion": "failure"}), "FAILED")
@@ -464,6 +479,14 @@ class PlannerTest(unittest.TestCase):
         checks[0]["conclusion"] = "FAILURE"
         self.assertEqual(verify(), "FAILED")
 
+    def test_ci_wait_is_distinct_from_docker_error(self):
+        args = argparse.Namespace(command="verify-ci", branch=self.branch, number="7", run_id="99", head=HEAD)
+        with (patch.object(planner, "verify_ci", return_value={"result": "REVIEWING"}),
+              redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as exc):
+            planner.execute(args)
+        self.assertEqual(exc.exception.code, 8)
+        self.assertFalse(self.writes)
+
     def test_normal(self):
         planner.stage_paths([DOC])
         planner.commit("Mensaje")
@@ -473,6 +496,7 @@ class PlannerTest(unittest.TestCase):
         self.assertEqual(self.writes[1][0], "commit")
         self.assertEqual(self.writes[2][-1], f"{HEAD}:refs/heads/{self.branch}")
         self.assertIn("--draft", self.gh.call_args.args)
+        self.assertIn(SPEC, self.gh.call_args.args[-1])
 
     def test_paths(self):
         for path in ["--all", ".", ":(glob)**", "../README.md", "C:/file", "docs/proyecto.md",
@@ -534,35 +558,48 @@ class PlannerTest(unittest.TestCase):
         planner.publish()
         planner.create_pr()
 
-    def test_session(self):
-        args = argparse.Namespace(parent="ses_A", child="ses_B", role="reviewer",
-                                  revision="R1", message="msg_A", change=HEAD)
-        owner = {"id": args.parent, "agent": "planner", "projectID": "p",
-                 "location": {"directory": str(self.root)}}
-        child = owner | {"id": args.child, "parentID": args.parent, "agent": args.role,
-                         "outcome": "succeeded", "time": {"busy": 1, "idle": 3}}
-        report = {"id": args.message, "type": "assistant", "agent": args.role, "finish": "stop",
-                  "time": {"completed": 2}, "content": [{"type": "text", "text": f"Evidencia R1 {HEAD}"}]}
-        idle = {"type": "idle", "time": {"created": 3}}
+    def test_no_session_access(self):
+        for command in ("session", "session-messages"):
+            with (patch.object(sys, "argv", ["planner_git.py", command]), redirect_stderr(io.StringIO()),
+                  self.assertRaises(SystemExit) as exc):
+                planner.parse_arguments()
+            self.assertEqual(exc.exception.code, 2)
 
-        def verify(session=child, answer=report, event=idle):
-            page = json.dumps({"data": [event, answer]})
-            with (patch.object(planner, "session_data", side_effect=[owner, session]),
-                  patch.object(planner, "run", return_value=page)):
-                return planner.report_text(args)
+    def test_github_queries(self):
+        for command in ("issue-view", "pr-view", "pr-checks"):
+            planner.execute(argparse.Namespace(command=command, number="12"))
+            args = self.gh.call_args.args
+            self.assertEqual(args[:4], (command.split("-")[0], "view", "12", "--json"))
+            fields = args[4].split(",")
+            if command == "pr-checks":
+                self.assertIn("statusCheckRollup", fields)
+            else:
+                self.assertTrue({"number", "body", "title", "comments", "url"} <= set(fields))
 
-        self.assertEqual(verify(), f"Evidencia R1 {HEAD}")
-        for invalid in [{"parentID": "ses_X"}, {"agent": "developer"}, {"outcome": "failed"},
-                        {"id": "ses_C"}, {"time": {"busy": 4, "idle": 3}}, {"projectID": "q"}]:
-            with self.assertRaises(ValueError):
-                verify(session=child | invalid)
-        for invalid in [{"type": "user"}, {"finish": "length"}, {"id": "msg_B"},
-                        {"content": [{"type": "text", "text": f"Evidencia R2 {HEAD}"}]},
-                        {"content": [{"type": "text", "text": f"Evidencia R1 {BASE}"}]}]:
-            with self.assertRaises(ValueError):
-                verify(answer=report | invalid)
+    def test_review_identity(self):
+        # La misma prueba pasa de nueva a registrada y se actualiza el seguimiento.
+        before = {"branch": self.branch, "head": SPEC, "files": {TASK: "old", DOC: "one"},
+                  "modes": {TASK: 0o644}, "untracked": [DOC], "index": "before"}
+        after = dict(before, head=HEAD, files={TASK: "new", DOC: "one"}, untracked=[],
+                     modes={TASK: 0o644, DOC: 0o644}, index="after")
+
+        def digest(manifest):
+            with patch.object(checks.runpy, "run_path", return_value=vars(planner)):
+                return checks.review_identity(manifest)["review_sha256"]
+
+        self.local_head = SPEC
+        expected = digest(before)
+        self.local_head = HEAD
+        self.assertEqual(digest(after), expected)
+        for override in ({"files": {DOC: "two", TASK: "new"}}, {"files": {TASK: "new"}},
+                         {"files": after["files"] | {"tests/test_x.py": "new"}},
+                         {"modes": {DOC: 0o755}}, {"branch": "main"}):
+            self.assertNotEqual(digest(after | override), expected)
         with self.assertRaises(ValueError):
-            verify(event=idle | {"time": {"created": 4}})
+            digest(before)
+        self.task.write_text(self.text.replace("Persona: Ana", "Persona: Luis"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "alteró"):
+            digest(after)
 
     def test_bad_arguments(self):
         for command, field, invalid in [
@@ -667,7 +704,7 @@ class ChecksTest(unittest.TestCase):
     def git(self, *args):
         # La prueba nueva no está en el índice. La baja existía en HEAD.
         return {
-            "--show-toplevel": str(self.root), "--verify": HEAD,
+            "--show-toplevel": str(self.root), "--verify": HEAD, "--show-current": "main",
             "--unmerged": "", "--stage": "100755 abc 0\told.py\0",
             "--deleted": "old.py\0", "--others": self.path + "\0",
             "-r": "old.py\0",
@@ -706,7 +743,13 @@ class ChecksTest(unittest.TestCase):
             self.assertEqual(checks.run_check("all"), 0)
             report = json.loads(output.getvalue())
             self.assertEqual(report["reference"], reference)
-            self.assertEqual([call.args[-1] for call in run.call_args_list], ["pytest", "ruff"])
+            output.seek(0)
+            output.truncate()
+            self.assertEqual(checks.run_check("ruff"), 0)
+            ruff = json.loads(output.getvalue())
+            self.assertNotEqual(ruff["sha256"], report["sha256"])
+            self.assertEqual(ruff["review_sha256"], report["review_sha256"])
+            self.assertEqual([call.args[-1] for call in run.call_args_list], ["pytest", "ruff", "ruff"])
             tests = {self.path, "tests/test_notebook_demo.py"}
             self.assertEqual(set(run.call_args_list[0].args[2]), tests | checks.EXTRA | {checks.BASELINE})
             self.assertEqual(set(run.call_args_list[1].args[2]), tests)
@@ -732,6 +775,17 @@ class ChecksTest(unittest.TestCase):
         (self.root / "tests/.env.local").write_text("señuelo", encoding="utf-8")
         with self.assertRaises(ValueError):
             checks.snapshot()
+
+    def test_identity_read_only(self):
+        output = io.StringIO()
+        with (patch.object(sys, "argv", ["run_checks.py", "identity"]),
+              patch.object(Path, "cwd", return_value=self.root), patch.object(checks, "docker_client") as docker,
+              redirect_stdout(output)):
+            self.assertEqual(checks.main(), 0)
+        docker.assert_not_called()
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["untracked"], [self.path])
+        self.assertEqual(report["review_sha256"], checks.review_identity(checks.snapshot())["review_sha256"])
 
     def test_closed_cli(self):
         for args in [["build"], ["all", "extra"], ["pytest", "other"], ["ruff", "--fix"], ["docker"], ["pytest; echo"]]:

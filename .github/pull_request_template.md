@@ -20,8 +20,8 @@ Añade una fila por criterio aplicable. Enlaza las pruebas o comprobaciones manu
 
 - **Aprobación de la especificación** — Persona, fecha y referencia a la aprobación de la revisión indicada.
 - **Publicación del borrador** — Referencia a la autorización de la rama y el cambio publicados.
-- **Pruebas Docker** — Enlaces a los informes independientes del Developer y del Reviewer, si aplican.
-- **Veredicto del Reviewer** — `APPROVED`, `REJECTED` o `BLOCKED`, con referencia al informe.
+- **Pruebas Docker** — Resultados independientes del Developer y del Reviewer y referencia a la ficha, sin enlaces a sesiones privadas.
+- **Veredicto del Reviewer** — `REVIEWING` mientras se espera la CI. Después, `APPROVED`, `REJECTED` o `BLOCKED` con su evidencia.
 - **Aprobación de la implementación revisada** — Persona, fecha y referencia a la aprobación del cambio revisado.
 - **Cambios protegidos** — Indica si cambiaron el alcance, la especificación aprobada o las pruebas protegidas. Si hubo cambios, enlaza su aprobación previa.
 - **Acuerdo del equipo**, cuando corresponda —
@@ -30,7 +30,7 @@ Añade una fila por criterio aplicable. Enlaza las pruebas o comprobaciones manu
 ## CI y comprobación antes de integrar
 
 - **HEAD revisado del PR** —
-- **Ejecución de CI e intento** — Enlace, SHA de la ejecución y SHA de integración temporal si se conoce.
+- **Ejecución de CI e intento** — Enlace y JSON de `verify-ci` del HEAD aprobado. Distingue el candidato de integración del SHA realmente probado.
 - [ ] Pytest pasó en esa ejecución.
 - [ ] Ruff pasó en esa ejecución.
 - [ ] El cambio que se va a integrar coincide con el cubierto por las evidencias, el `APPROVED` del Reviewer, las aprobaciones humanas y la CI.
