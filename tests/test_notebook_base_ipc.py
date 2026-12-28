@@ -73,18 +73,49 @@ def test_p01_base_ipc_con_filtro_de_periodo() -> None:
 
 
 def test_p02_base_ipc_sin_filtro_con_mes_anterior() -> None:
-    """P-02 / AC-02: sin filtro se conservan ambos meses y la base oficial."""
+    """P-02 / AC-02: sin filtro el grupo 01 conserva ambos meses y la base oficial."""
     # Cabecera de la tabla 76125 y dos observaciones de índice del grupo 01;
     # 2024M12 queda antes de la base 2025 para probar que no se deriva del mes.
+    # Una observación de índice en 2026M01 completa cada grupo restante para
+    # superar la validación de los seis grupos antes de filtrar períodos.
     bronze = pd.DataFrame(
         {
             "Grupos ECOICOP ver.2": [
                 "01 Alimentos y bebidas no alcohólicas",
                 "01 Alimentos y bebidas no alcohólicas",
+                "02 Bebidas alcohólicas y tabaco",
+                "04 Vivienda, agua, electricidad, gas y otros combustibles",
+                "07 Transporte",
+                "09 Actividades recreativas, deporte y cultura",
+                "11 Restaurantes y servicios de alojamiento",
             ],
-            "Tipo de dato": ["Índice", "Índice"],
-            "Periodo": ["2024M12", "2026M01"],
-            "Total": ["97,5", "102,5"],
+            "Tipo de dato": [
+                "Índice",
+                "Índice",
+                "Índice",
+                "Índice",
+                "Índice",
+                "Índice",
+                "Índice",
+            ],
+            "Periodo": [
+                "2024M12",
+                "2026M01",
+                "2026M01",
+                "2026M01",
+                "2026M01",
+                "2026M01",
+                "2026M01",
+            ],
+            "Total": [
+                "97,5",
+                "102,5",
+                "100,0",
+                "100,0",
+                "100,0",
+                "100,0",
+                "100,0",
+            ],
         },
         dtype="string",
     )
@@ -95,11 +126,12 @@ def test_p02_base_ipc_sin_filtro_con_mes_anterior() -> None:
         fecha_fin=None,
     )
 
-    assert len(silver) == 2
-    assert silver["mes"].tolist() == ["2024-12", "2026-01"]
-    assert silver["valor"].tolist() == [97.5, 102.5]
+    silver_01 = silver.loc[silver["codigo"] == "01"]
+    assert len(silver_01) == 2
+    assert silver_01["mes"].tolist() == ["2024-12", "2026-01"]
+    assert silver_01["valor"].tolist() == [97.5, 102.5]
     assert pd.api.types.is_integer_dtype(silver["base_ipc"])
-    assert silver["base_ipc"].tolist() == [2025, 2025]
+    assert silver_01["base_ipc"].tolist() == [2025, 2025]
 
 
 def test_p03_resultado_silver_igual_a_la_base() -> None:

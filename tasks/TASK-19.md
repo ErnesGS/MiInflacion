@@ -2,9 +2,9 @@
 
 Issue: #19
 
-- **Estado** — `AWAITING_APPROVAL`.
+- **Estado** — `REVIEWING`.
 - **Asignación y colaboradores** — Issue sin asignar.
-- **Avisos de inicio en GitHub** — [Aviso de inicio de R1](https://github.com/ErnesGS/MiInflacion/issues/19#issuecomment-8013057880), por `jpastorlledo`. Comprobar cobertura del alcance R2 en `/implement`; no duplicar el aviso.
+- **Avisos de inicio en GitHub** — [Aviso de inicio](https://github.com/ErnesGS/MiInflacion/issues/19#issuecomment-8013057880), por `jpastorlledo`, verificado en `/implement`. Cubre la normalización y validación del issue. Por indicación de José Manuel no se publicó un comentario adicional sobre el ajuste de la prueba de R2.
 - **Ramas de trabajo** — R2: `issue-19-normalizacion-codigos-r2`, local. R1: `issue-19-normalizacion-codigos`, conservada.
 - **Hito u objetivo relacionado** — Corregir la carga y la normalización de grupos ECOICOP del IPC en EDA y Silver.
 - **Requisitos académicos** — [`ACA-A01-01`](../docs/requisitos_academicos.md#actividad-1-python-fuentes-de-datos-eda-y-limpieza): generación y validación reproducibles de Silver (`AC-01` a `AC-04`).
@@ -77,33 +77,48 @@ Referencia a la aprobación: Mensaje «Apruebo la sección 1» de José Manuel e
 
 ## 3. Resultado de implementación
 
-- **Commit inicial de la especificación** — Pendiente de registro y comprobación con `scope`.
-- **Ejecución autorizada y número de ciclo** —
-- **Resumen y archivos afectados** —
-- **Commit o diff que identifica el cambio**, incluidos los archivos nuevos cuando proceda —
-- **Comandos y comprobaciones ejecutados, con sus resultados reales** —
-- **Evidencia Docker del Developer**, si aplica —
-- **Incidencias, desviaciones y correcciones** —
-- **Cambios de alcance, criterios o pruebas y referencia a su nueva aprobación**, si corresponde — R2 propone adaptar solo el sintético y el ámbito de las aserciones de P-02 de `tests/test_notebook_base_ipc.py`. La aprobación definitiva se recoge en la sección 2.
-- **Último estado válido y condición para reanudar**, si hay un bloqueo —
+- **Commit inicial de la especificación** — `bd2d7ef48146979d65d9662984ccd37309ffaafb`, verificado con `scope`.
+- **Ejecución autorizada y número de ciclo** — Ciclo 2 (R2), delegación inicial al Developer el 2026-12-28 tras comprobar la aprobación de José Manuel y el registro de la especificación. La delegación se lanzó con el permiso puntual de OpenCode; las ediciones y comprobaciones se autorizan por separado en la sesión del Developer.
+- **Resumen y archivos afectados** — `notebooks/01_eda_ipc.ipynb` centraliza la extracción y normalización de códigos (celdas `413fc619`, `723bd18e`, `ipc-04`, `a3a62113`) y exige los seis grupos antes del filtro de período. Se añade `tests/test_notebook_codigos_ipc.py` (P-01 a P-04). En `tests/test_notebook_base_ipc.py` solo cambia P-02: se añade una observación por grupo faltante y se conservan las comprobaciones originales sobre `01` y el tipo entero de la base.
+- **Commit o diff que identifica el cambio**, incluidos los archivos nuevos cuando proceda — HEAD previo al commit de implementación `bd2d7ef48146979d65d9662984ccd37309ffaafb`; `work-diff` revisado, índice vacío y alta de `tests/test_notebook_codigos_ipc.py` leída íntegramente. `identity`: `review_sha256` `33ea95d186ce5c8b08eaec669c7c8abbbd28f7ee230e1aa7ae550884909b9946`, sin bajas.
+- **Comandos y comprobaciones ejecutados, con sus resultados reales** — Developer: diagnóstico `python -I -B .opencode/run_checks.py notebook` sobre la base más las pruebas nuevas: 5 pasan y fallan P-02 (se pierde `011`) y P-03 (no se detecta el grupo ausente), como se esperaba. Ejecución final `python -I -B .opencode/run_checks.py all`: 8 pruebas Pytest aprobadas, Ruff aprobado y salida 0.
+- **Evidencia Docker del Developer**, si aplica — Ciclo 2. Informe directo «Implementar TASK-19 R2». El JSON final de `all` coincide íntegramente con el de la ejecución independiente, conservado en la sección 4.
+- **Incidencias, desviaciones y correcciones** — La primera comprobación conjunta detectó Ruff `I001` en los imports del archivo nuevo; se corrigió y la comprobación final pasó. Se resolvió la regresión de `base_ipc` de R1 sin introducir excepciones a la validación.
+- **Cambios de alcance, criterios o pruebas y referencia a su nueva aprobación**, si corresponde — Únicamente el ajuste del sintético y del ámbito de las aserciones de P-02 de `tests/test_notebook_base_ipc.py` autorizado en las secciones 1 y 2 de R2. Sin desviaciones.
+- **Último estado válido y condición para reanudar**, si hay un bloqueo — La publicación se detuvo al detectar salidas, contadores y metadatos posteriores a la revisión (`review_sha256` entonces `3a0a98b3643efc9202e88702f18232c038f9de75797760e93b7528cdcf8adafd`). José Manuel autorizó descartarlos el 2026-12-28. El Developer restauró solo esos campos; el diff de producto vuelve al revisado, sin cambios de alcance ni rama. Los finales de línea de la copia local explican la nueva huella. Las dos ejecuciones actualizadas se recogen en la sección 4.
 
 ## 4. Revisión independiente
 
 | Criterio | Resultado del Developer y evidencia | Resultado del Reviewer y evidencia |
 | --- | --- | --- |
-| `AC-01` | Pendiente. | Pendiente. |
-| `AC-02` | Pendiente. | Pendiente. |
-| `AC-03` | Pendiente. | Pendiente. |
-| `AC-04` | Pendiente. | Pendiente. |
+| `AC-01` | P-01 y P-02 aprobadas: ambas rutas normalizan `011` a `11` y conservan la categoría. | Conforme por diff y ejecución independiente de P-01 y P-02. |
+| `AC-02` | P-03 y P-04 aprobadas: la carga identifica el grupo ausente y pasa con el Bronze versionado. | Conforme: validación antes del filtro de período, sin excepciones; P-03 y P-04 aprobadas. |
+| `AC-03` | P-05 y P-06 aprobadas: regresión de `base_ipc` y resultado Silver exacto respecto a la base. | Conforme: P-02 preexistente conserva meses, valores y base entera del grupo `01`; base de referencia y contrato Silver aprobados. |
+| `AC-04` | Diff limitado a las tres rutas de producto, con comentarios y docstrings. | Conforme: cuatro celdas, alta y función P-02 revisadas; sin cambios de IDs, orden, gráficos, workflow o pruebas restantes. |
 
-- **Revisión de la especificación y commit o diff comprobado** —
-- **Comprobaciones independientes y resultados reales** —
-- **Evidencia Docker del Reviewer**, si aplica —
-- **Hallazgos y comprobaciones pendientes** —
-- **Resultado local en REVIEWING** —
-- **Autorización de publicación del borrador** —
-- **Borrador y CI** —
-- **Veredicto del Reviewer** — Pendiente.
+- **Revisión de la especificación y commit o diff comprobado** — R2, ciclo 2, base `0f7a23c9e3d1eaa267317159698585defac02d97`. Reviewer cotejó `branch-diff`, `work-diff`, las secciones de aprobación y el alta de la prueba; Planner revalidó `scope`, `identity`, estado e índice.
+- **Comprobaciones independientes y resultados reales** — Reviewer: `python -I -B .opencode/run_checks.py all`, 8 pruebas Pytest aprobadas, Ruff aprobado, salida 0. Coinciden con Developer la rama, HEAD, registro, `review_sha256`, `sha256`, imagen, versiones, entradas, referencia y resultados; ambos informes acreditan integridad y limpieza `OK`. Referencia de notebook igual a la base aprobada.
+- **Evidencia Docker del Reviewer**, si aplica — Ciclo 2, informe directo «Revisar TASK-19 R2». JSON final, idéntico al de la ejecución separada del Developer:
+
+```json
+{"check":"all","result":"PASSED","exit":0,"reference":{"commit":"0f7a23c9e3d1eaa267317159698585defac02d97","sha256":"2a47b5b9467ccd83f2b6282c9829f4b3199e0535cd1b7137df25b7ed9ba0e465"},"branch":"issue-19-normalizacion-codigos-r2","head":"bd2d7ef48146979d65d9662984ccd37309ffaafb","spec_commit":"bd2d7ef48146979d65d9662984ccd37309ffaafb","review_sha256":"33ea95d186ce5c8b08eaec669c7c8abbbd28f7ee230e1aa7ae550884909b9946","sha256":"1d6480474688f5bf1d6c8de0bbb648fef24dbf26bcb9a3f4ec9b9865f06a17be","image":"sha256:75e742a345855f3cf353b52ebbb1b8ddeb9f52ee90b857f02722d9f9647d475a","python":"3.14.5","pytest":"9.2.0","ruff":"0.17.6","checks":{"pytest":{"exit":0,"result":"PASSED","inputs":[".opencode/notebook_checks.py","baseline/01_eda_ipc.ipynb","data/raw/ipc_nacional_2026-12-10.csv","data/silver/ipc_nacional_grupos_2026-12-10.csv","notebooks/01_eda_ipc.ipynb","tests/test_ipc_silver.py","tests/test_notebook_base_ipc.py","tests/test_notebook_codigos_ipc.py"]},"ruff":{"exit":0,"result":"PASSED","inputs":["tests/test_ipc_silver.py","tests/test_notebook_base_ipc.py","tests/test_notebook_codigos_ipc.py"]}},"untracked":["tests/test_notebook_codigos_ipc.py"],"deleted":[],"integrity":"OK","cleanup":"OK"}
+```
+
+### Revalidación tras restaurar el cuaderno (ciclo 2)
+
+El diff normalizado del cuaderno coincide con el revisado (`9d9393a..784570a`), sin cambios de salidas, contadores o metadatos. La prueba base mantiene `f378868..2545ada` y el alta de códigos se leyó íntegramente. El nuevo aviso de Git sobre LF y CRLF explica por qué, aun recuperando el mismo diff, cambiaron las huellas de la copia local. Developer y Reviewer ejecutaron de nuevo `python -I -B .opencode/run_checks.py all` por separado y sin cambios intermedios: 8 pruebas Pytest aprobadas y Ruff aprobado, salida 0, integridad y limpieza `OK`. El Planner cotejó `identity`, rama, registro, HEAD, el manifiesto, la imagen, las versiones y la referencia de base. Este resultado sustituye al anterior para la huella restaurada.
+
+JSON final coincidente de las entregas directas «Revalidar las pruebas de R2» y «Verificar el cuaderno restaurado»:
+
+```json
+{"check":"all","result":"PASSED","exit":0,"reference":{"commit":"0f7a23c9e3d1eaa267317159698585defac02d97","sha256":"2a47b5b9467ccd83f2b6282c9829f4b3199e0535cd1b7137df25b7ed9ba0e465"},"branch":"issue-19-normalizacion-codigos-r2","head":"bd2d7ef48146979d65d9662984ccd37309ffaafb","spec_commit":"bd2d7ef48146979d65d9662984ccd37309ffaafb","review_sha256":"007443322bbf53159df9f1d48f80cde349b85a1a12516d8ac5970c85500c715b","sha256":"48c0fccd262752c2f1500e7f8f5e65a579d0e1d7463fa6c17d30915c6cddb7de","image":"sha256:75e742a345855f3cf353b52ebbb1b8ddeb9f52ee90b857f02722d9f9647d475a","python":"3.14.5","pytest":"9.2.0","ruff":"0.17.6","checks":{"pytest":{"exit":0,"result":"PASSED","inputs":[".opencode/notebook_checks.py","baseline/01_eda_ipc.ipynb","data/raw/ipc_nacional_2026-12-10.csv","data/silver/ipc_nacional_grupos_2026-12-10.csv","notebooks/01_eda_ipc.ipynb","tests/test_ipc_silver.py","tests/test_notebook_base_ipc.py","tests/test_notebook_codigos_ipc.py"]},"ruff":{"exit":0,"result":"PASSED","inputs":["tests/test_ipc_silver.py","tests/test_notebook_base_ipc.py","tests/test_notebook_codigos_ipc.py"]}},"untracked":["tests/test_notebook_codigos_ipc.py"],"deleted":[],"integrity":"OK","cleanup":"OK"}
+```
+
+- **Hallazgos y comprobaciones pendientes** — No hay incumplimientos locales en el contenido restaurado. La CI aún no se ha ejecutado.
+- **Resultado local en REVIEWING** — Favorable para `AC-01` a `AC-04` en la huella restaurada `007443322bbf53159df9f1d48f80cde349b85a1a12516d8ac5970c85500c715b`. Solo queda la CI para el veredicto definitivo.
+- **Autorización de publicación del borrador** — José Manuel, 2026-12-28, mensaje «Si» en respuesta a la solicitud de publicar la versión restaurada, revisada con `review_sha256` `007443322bbf53159df9f1d48f80cde349b85a1a12516d8ac5970c85500c715b`. Destino: `ErnesGS/MiInflacion`, rama `issue-19-normalizacion-codigos-r2`, PR en borrador hacia `main` vinculado al issue #19. No autoriza integrar. Los permisos puntuales de OpenCode son independientes.
+- **Borrador y CI** — Pendientes; no hay PR abierto para R2.
+- **Veredicto del Reviewer** — Pendiente de `verify-ci`; no se ha emitido `APPROVED`.
 
 ## 5. Aprobación final y cierre
 
