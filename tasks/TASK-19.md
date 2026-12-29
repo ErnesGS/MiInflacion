@@ -2,7 +2,7 @@
 
 Issue: #19
 
-- **Estado** — `REVIEWING`.
+- **Estado** — `COMPLETED`.
 - **Asignación y colaboradores** — Issue sin asignar.
 - **Avisos de inicio en GitHub** — [Aviso de inicio](https://github.com/ErnesGS/MiInflacion/issues/19#issuecomment-8013057880), por `jpastorlledo`, verificado en `/implement`. Cubre la normalización y validación del issue. Por indicación de José Manuel no se publicó un comentario adicional sobre el ajuste de la prueba de R2.
 - **Ramas de trabajo** — R2: `issue-19-normalizacion-codigos-r2`, local. R1: `issue-19-normalizacion-codigos`, conservada.
@@ -80,12 +80,12 @@ Referencia a la aprobación: Mensaje «Apruebo la sección 1» de José Manuel e
 - **Commit inicial de la especificación** — `bd2d7ef48146979d65d9662984ccd37309ffaafb`, verificado con `scope`.
 - **Ejecución autorizada y número de ciclo** — Ciclo 2 (R2), delegación inicial al Developer el 2026-12-28 tras comprobar la aprobación de José Manuel y el registro de la especificación. La delegación se lanzó con el permiso puntual de OpenCode; las ediciones y comprobaciones se autorizan por separado en la sesión del Developer.
 - **Resumen y archivos afectados** — `notebooks/01_eda_ipc.ipynb` centraliza la extracción y normalización de códigos (celdas `413fc619`, `723bd18e`, `ipc-04`, `a3a62113`) y exige los seis grupos antes del filtro de período. Se añade `tests/test_notebook_codigos_ipc.py` (P-01 a P-04). En `tests/test_notebook_base_ipc.py` solo cambia P-02: se añade una observación por grupo faltante y se conservan las comprobaciones originales sobre `01` y el tipo entero de la base.
-- **Commit o diff que identifica el cambio**, incluidos los archivos nuevos cuando proceda — HEAD previo al commit de implementación `bd2d7ef48146979d65d9662984ccd37309ffaafb`; `work-diff` revisado, índice vacío y alta de `tests/test_notebook_codigos_ipc.py` leída íntegramente. `identity`: `review_sha256` `33ea95d186ce5c8b08eaec669c7c8abbbd28f7ee230e1aa7ae550884909b9946`, sin bajas.
+- **Commit o diff que identifica el cambio**, incluidos los archivos nuevos cuando proceda — Commit de implementación publicado en el PR #20: `bf3acd9bcf7fa3193875347bb19686b0bf36c970`, sobre `spec_commit` `bd2d7ef48146979d65d9662984ccd37309ffaafb`. Commit integrado en `main`: `704ea3c79fac44c2c0a9803a60b474ba4531d285`. El diff frente a la base aprobada coincide con el revisado: `notebooks/01_eda_ipc.ipynb` (blob `784570a`), `tests/test_notebook_base_ipc.py` (blob `2545ada`), alta `tests/test_notebook_codigos_ipc.py` (blob `61e7ae5`) y seguimiento en `tasks/TASK-19.md`; `review_sha256` `007443322bbf53159df9f1d48f80cde349b85a1a12516d8ac5970c85500c715b`, sin bajas.
 - **Comandos y comprobaciones ejecutados, con sus resultados reales** — Developer: diagnóstico `python -I -B .opencode/run_checks.py notebook` sobre la base más las pruebas nuevas: 5 pasan y fallan P-02 (se pierde `011`) y P-03 (no se detecta el grupo ausente), como se esperaba. Ejecución final `python -I -B .opencode/run_checks.py all`: 8 pruebas Pytest aprobadas, Ruff aprobado y salida 0.
 - **Evidencia Docker del Developer**, si aplica — Ciclo 2. Informe directo «Implementar TASK-19 R2». El JSON final de `all` coincide íntegramente con el de la ejecución independiente, conservado en la sección 4.
 - **Incidencias, desviaciones y correcciones** — La primera comprobación conjunta detectó Ruff `I001` en los imports del archivo nuevo; se corrigió y la comprobación final pasó. Se resolvió la regresión de `base_ipc` de R1 sin introducir excepciones a la validación.
 - **Cambios de alcance, criterios o pruebas y referencia a su nueva aprobación**, si corresponde — Únicamente el ajuste del sintético y del ámbito de las aserciones de P-02 de `tests/test_notebook_base_ipc.py` autorizado en las secciones 1 y 2 de R2. Sin desviaciones.
-- **Último estado válido y condición para reanudar**, si hay un bloqueo — La publicación se detuvo al detectar salidas, contadores y metadatos posteriores a la revisión (`review_sha256` entonces `3a0a98b3643efc9202e88702f18232c038f9de75797760e93b7528cdcf8adafd`). José Manuel autorizó descartarlos el 2026-12-28. El Developer restauró solo esos campos; el diff de producto vuelve al revisado, sin cambios de alcance ni rama. Los finales de línea de la copia local explican la nueva huella. Las dos ejecuciones actualizadas se recogen en la sección 4.
+- **Último estado válido y condición para reanudar**, si hay un bloqueo — Sin bloqueo. Revisión local favorable, CI satisfactoria y cambio integrado en `main`; ver sección 5.
 
 ## 4. Revisión independiente
 
@@ -114,18 +114,18 @@ JSON final coincidente de las entregas directas «Revalidar las pruebas de R2» 
 {"check":"all","result":"PASSED","exit":0,"reference":{"commit":"0f7a23c9e3d1eaa267317159698585defac02d97","sha256":"2a47b5b9467ccd83f2b6282c9829f4b3199e0535cd1b7137df25b7ed9ba0e465"},"branch":"issue-19-normalizacion-codigos-r2","head":"bd2d7ef48146979d65d9662984ccd37309ffaafb","spec_commit":"bd2d7ef48146979d65d9662984ccd37309ffaafb","review_sha256":"007443322bbf53159df9f1d48f80cde349b85a1a12516d8ac5970c85500c715b","sha256":"48c0fccd262752c2f1500e7f8f5e65a579d0e1d7463fa6c17d30915c6cddb7de","image":"sha256:75e742a345855f3cf353b52ebbb1b8ddeb9f52ee90b857f02722d9f9647d475a","python":"3.14.5","pytest":"9.2.0","ruff":"0.17.6","checks":{"pytest":{"exit":0,"result":"PASSED","inputs":[".opencode/notebook_checks.py","baseline/01_eda_ipc.ipynb","data/raw/ipc_nacional_2026-12-10.csv","data/silver/ipc_nacional_grupos_2026-12-10.csv","notebooks/01_eda_ipc.ipynb","tests/test_ipc_silver.py","tests/test_notebook_base_ipc.py","tests/test_notebook_codigos_ipc.py"]},"ruff":{"exit":0,"result":"PASSED","inputs":["tests/test_ipc_silver.py","tests/test_notebook_base_ipc.py","tests/test_notebook_codigos_ipc.py"]}},"untracked":["tests/test_notebook_codigos_ipc.py"],"deleted":[],"integrity":"OK","cleanup":"OK"}
 ```
 
-- **Hallazgos y comprobaciones pendientes** — No hay incumplimientos locales en el contenido restaurado. La CI aún no se ha ejecutado.
-- **Resultado local en REVIEWING** — Favorable para `AC-01` a `AC-04` en la huella restaurada `007443322bbf53159df9f1d48f80cde349b85a1a12516d8ac5970c85500c715b`. Solo queda la CI para el veredicto definitivo.
+- **Hallazgos y comprobaciones pendientes** — Sin hallazgos ni incumplimientos. CI del PR #20 verificada: Pytest y Ruff `SUCCESS`.
+- **Resultado local en REVIEWING** — Favorable para `AC-01` a `AC-04` en la huella restaurada `007443322bbf53159df9f1d48f80cde349b85a1a12516d8ac5970c85500c715b`; CI satisfactoria y revisión definitiva `APPROVED`.
 - **Autorización de publicación del borrador** — José Manuel, 2026-12-28, mensaje «Si» en respuesta a la solicitud de publicar la versión restaurada, revisada con `review_sha256` `007443322bbf53159df9f1d48f80cde349b85a1a12516d8ac5970c85500c715b`. Destino: `ErnesGS/MiInflacion`, rama `issue-19-normalizacion-codigos-r2`, PR en borrador hacia `main` vinculado al issue #19. No autoriza integrar. Los permisos puntuales de OpenCode son independientes.
-- **Borrador y CI** — Pendientes; no hay PR abierto para R2.
-- **Veredicto del Reviewer** — Pendiente de `verify-ci`; no se ha emitido `APPROVED`.
+- **Borrador y CI** — PR #20: https://github.com/ErnesGS/MiInflacion/pull/20. `verify-ci` verificado antes del merge: `{"pr": 20, "state": "OPEN", "draft": true, "branch": "issue-19-normalizacion-codigos-r2", "head": "bf3acd9bcf7fa3193875347bb19686b0bf36c970", "base": "0f7a23c9e3d1eaa267317159698585defac02d97", "run": 52388550041, "attempt": 1, "run_sha": "bf3acd9bcf7fa3193875347bb19686b0bf36c970", "run_base": "0f7a23c9e3d1eaa267317159698585defac02d97", "merge_candidate": "20c5d4f9115c14bb8c1a880424619a96d1a4479c", "checks": {"Pytest": "SUCCESS", "Ruff": "SUCCESS"}, "result": "PASSED"}`. La ejecución corresponde al HEAD revisado y a la base aprobada; Pytest (job `162046925676`) y Ruff (job `162046925233`) figuran en `SUCCESS` en la misma ejecución. La evidencia conservada se contrastó tras el merge con `pr-checks 20` y `run-view 52388550041`, que mantienen ambos trabajos en `SUCCESS`.
+- **Veredicto del Reviewer** — `APPROVED` para el HEAD `bf3acd9bcf7fa3193875347bb19686b0bf36c970` de la rama `issue-19-normalizacion-codigos-r2`, PR #20 en borrador hacia `main`, tras verificar `AC-01` a `AC-04` y la CI satisfactoria (ejecución `52388550041`, intento `1`, Pytest y Ruff `SUCCESS`). Sin hallazgos ni pendientes.
 
 ## 5. Aprobación final y cierre
 
-- **Aprobación humana de la implementación revisada** —
-- **PR vinculados al issue** —
-- **Revisión del PR por otros integrantes**, si se solicita —
-- **Confirmación previa al merge humano** —
-- **Integración** —
-- **Evidencias adicionales o ficha de entrega académica**, si corresponde —
-- **Aprendizajes que convenga conservar** —
+- **Aprobación humana de la implementación revisada** — José Manuel, 2026-12-29, mensaje «Ya está integrado el PR» en la conversación, tras la solicitud de aprobación final del HEAD `bf3acd9bcf7fa3193875347bb19686b0bf36c970`; el PR #20 se integró en `main` el mismo día.
+- **PR vinculados al issue** — PR original #20: https://github.com/ErnesGS/MiInflacion/pull/20 (rama `issue-19-normalizacion-codigos-r2`, HEAD `bf3acd9bcf7fa3193875347bb19686b0bf36c970`, integrado en `main` mediante `704ea3c79fac44c2c0a9803a60b474ba4531d285`).
+- **Revisión del PR por otros integrantes**, si se solicita — No solicitada; sin revisiones de compañeros.
+- **Confirmación previa al merge humano** — El HEAD `bf3acd9bcf7fa3193875347bb19686b0bf36c970` coincide con la CI satisfactoria (ejecución `52388550041`, Pytest y Ruff `SUCCESS`), el veredicto `APPROVED` del Reviewer y la aprobación final humana. El diff integrado coincide con el revisado.
+- **Integración** — `2026-12-29T18:50:02Z`, commit integrado `704ea3c79fac44c2c0a9803a60b474ba4531d285` (PR #20, base `main` `0f7a23c9e3d1eaa267317159698585defac02d97`). El diff entre el commit integrado y el HEAD revisado está vacío.
+- **Evidencias adicionales o ficha de entrega académica**, si corresponde — No se requiere evidencia adicional.
+- **Aprendizajes que convenga conservar** — El aviso de finales de línea de Git puede cambiar `review_sha256` sin cambiar el diff; conviene conservar ambas evidencias y revalidar sobre la huella final.
